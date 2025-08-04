@@ -1,0 +1,902 @@
+2025-06-20 17:53:25,461 - INFO - Hardware Info: GPU: NVIDIA GeForce RTX 4060 Laptop GPU, CUDA: v11.8, Memory: 8.00 GB
+2025-06-20 17:53:25,462 - INFO - Loading preprocessed data from parquet files...
+2025-06-20 17:53:27,053 - INFO - Train shape: (182427, 30, 6), (182427,)
+2025-06-20 17:53:27,053 - INFO - Validation shape: (26066, 30, 6), (26066,)
+2025-06-20 17:53:27,053 - INFO - Test shape: (52117, 30, 6), (52117,)
+2025-06-20 17:53:27,089 - INFO - Extracted parameters: SEQ_LENGTH=30, NUM_FEATURES=6, NUM_CLASSES=5
+2025-06-20 17:53:27,089 - INFO - Training settings: Max Epochs=50, Patience=7, LR=0.0002
+2025-06-20 17:53:27,089 - INFO - Creating datasets...
+2025-06-20 17:53:27,107 - INFO - Train batches: 1426
+2025-06-20 17:53:27,108 - INFO - Validation batches: 204
+2025-06-20 17:53:27,108 - INFO - Test batches: 408
+2025-06-20 17:53:27,250 - INFO - Initialized Harmonic Loss with 5 classes and embedding size 64
+2025-06-20 17:53:27,253 - INFO - Model architecture:
+TCNEmbeddingExtractor(
+  (network): Sequential(
+    (0): TemporalBlock(
+      (conv1): ParametrizedConv1d(
+        6, 128, kernel_size=(5,), stride=(1,), padding=(4,)
+        (parametrizations): ModuleDict(
+          (weight): ParametrizationList(
+            (0): _WeightNorm()
+          )
+        )
+      )
+      (chomp1): Chomp1d()
+      (relu1): ReLU()
+      (dropout1): Dropout(p=0.3, inplace=False)
+      (conv2): ParametrizedConv1d(
+        128, 128, kernel_size=(5,), stride=(1,), padding=(4,)
+        (parametrizations): ModuleDict(
+          (weight): ParametrizationList(
+            (0): _WeightNorm()
+          )
+        )
+      )
+      (chomp2): Chomp1d()
+      (relu2): ReLU()
+      (dropout2): Dropout(p=0.3, inplace=False)
+      (net): Sequential(
+        (0): ParametrizedConv1d(
+          6, 128, kernel_size=(5,), stride=(1,), padding=(4,)
+          (parametrizations): ModuleDict(
+            (weight): ParametrizationList(
+              (0): _WeightNorm()
+            )
+          )
+        )
+        (1): Chomp1d()
+        (2): ReLU()
+        (3): Dropout(p=0.3, inplace=False)
+        (4): ParametrizedConv1d(
+          128, 128, kernel_size=(5,), stride=(1,), padding=(4,)
+          (parametrizations): ModuleDict(
+            (weight): ParametrizationList(
+              (0): _WeightNorm()
+            )
+          )
+        )
+        (5): Chomp1d()
+        (6): ReLU()
+        (7): Dropout(p=0.3, inplace=False)
+      )
+      (downsample): Conv1d(6, 128, kernel_size=(1,), stride=(1,))
+      (relu): ReLU()
+    )
+    (1): TemporalBlock(
+      (conv1): ParametrizedConv1d(
+        128, 256, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,)
+        (parametrizations): ModuleDict(
+          (weight): ParametrizationList(
+            (0): _WeightNorm()
+          )
+        )
+      )
+      (chomp1): Chomp1d()
+      (relu1): ReLU()
+      (dropout1): Dropout(p=0.3, inplace=False)
+      (conv2): ParametrizedConv1d(
+        256, 256, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,)
+        (parametrizations): ModuleDict(
+          (weight): ParametrizationList(
+            (0): _WeightNorm()
+          )
+        )
+      )
+      (chomp2): Chomp1d()
+      (relu2): ReLU()
+      (dropout2): Dropout(p=0.3, inplace=False)
+      (net): Sequential(
+        (0): ParametrizedConv1d(
+          128, 256, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,)
+          (parametrizations): ModuleDict(
+            (weight): ParametrizationList(
+              (0): _WeightNorm()
+            )
+          )
+        )
+        (1): Chomp1d()
+        (2): ReLU()
+        (3): Dropout(p=0.3, inplace=False)
+        (4): ParametrizedConv1d(
+          256, 256, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,)
+          (parametrizations): ModuleDict(
+            (weight): ParametrizationList(
+              (0): _WeightNorm()
+            )
+          )
+        )
+        (5): Chomp1d()
+        (6): ReLU()
+        (7): Dropout(p=0.3, inplace=False)
+      )
+      (downsample): Conv1d(128, 256, kernel_size=(1,), stride=(1,))
+      (relu): ReLU()
+    )
+    (2): TemporalBlock(
+      (conv1): ParametrizedConv1d(
+        256, 256, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,)
+        (parametrizations): ModuleDict(
+          (weight): ParametrizationList(
+            (0): _WeightNorm()
+          )
+        )
+      )
+      (chomp1): Chomp1d()
+      (relu1): ReLU()
+      (dropout1): Dropout(p=0.3, inplace=False)
+      (conv2): ParametrizedConv1d(
+        256, 256, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,)
+        (parametrizations): ModuleDict(
+          (weight): ParametrizationList(
+            (0): _WeightNorm()
+          )
+        )
+      )
+      (chomp2): Chomp1d()
+      (relu2): ReLU()
+      (dropout2): Dropout(p=0.3, inplace=False)
+      (net): Sequential(
+        (0): ParametrizedConv1d(
+          256, 256, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,)
+          (parametrizations): ModuleDict(
+            (weight): ParametrizationList(
+              (0): _WeightNorm()
+            )
+          )
+        )
+        (1): Chomp1d()
+        (2): ReLU()
+        (3): Dropout(p=0.3, inplace=False)
+        (4): ParametrizedConv1d(
+          256, 256, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,)
+          (parametrizations): ModuleDict(
+            (weight): ParametrizationList(
+              (0): _WeightNorm()
+            )
+          )
+        )
+        (5): Chomp1d()
+        (6): ReLU()
+        (7): Dropout(p=0.3, inplace=False)
+      )
+      (relu): ReLU()
+    )
+  )
+  (global_pool): AdaptiveAvgPool1d(output_size=1)
+  (feature_extractor): Sequential(
+    (0): Linear(in_features=256, out_features=256, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.3, inplace=False)
+    (3): Linear(in_features=256, out_features=64, bias=True)
+  )
+)
+2025-06-20 17:53:27,253 - INFO - Harmonic Loss module:
+HarmonicLoss()
+2025-06-20 17:53:27,253 - INFO - Trainable parameters: Model 1,351,360, Loss Module 320, Total 1,351,680
+2025-06-20 17:53:28,766 - INFO - Starting TCN training with Harmonic Loss and early stopping (patience=7)...
+2025-06-20 17:53:29,315 - INFO - Epoch 1/50, Batch 0/1426, Loss: 1.5941, Acc: 0.2344
+2025-06-20 17:53:30,779 - INFO - Epoch 1/50, Batch 100/1426, Loss: 1.1150, Acc: 0.5859
+2025-06-20 17:53:32,167 - INFO - Epoch 1/50, Batch 200/1426, Loss: 1.0165, Acc: 0.6094
+2025-06-20 17:53:33,570 - INFO - Epoch 1/50, Batch 300/1426, Loss: 0.8747, Acc: 0.6719
+2025-06-20 17:53:35,086 - INFO - Epoch 1/50, Batch 400/1426, Loss: 0.8840, Acc: 0.6484
+2025-06-20 17:53:36,516 - INFO - Epoch 1/50, Batch 500/1426, Loss: 0.7922, Acc: 0.6641
+2025-06-20 17:53:37,914 - INFO - Epoch 1/50, Batch 600/1426, Loss: 0.7182, Acc: 0.7656
+2025-06-20 17:53:39,501 - INFO - Epoch 1/50, Batch 700/1426, Loss: 0.6628, Acc: 0.8047
+2025-06-20 17:53:41,012 - INFO - Epoch 1/50, Batch 800/1426, Loss: 0.7060, Acc: 0.7500
+2025-06-20 17:53:42,933 - INFO - Epoch 1/50, Batch 900/1426, Loss: 0.6153, Acc: 0.7891
+2025-06-20 17:53:44,526 - INFO - Epoch 1/50, Batch 1000/1426, Loss: 0.5027, Acc: 0.8594
+2025-06-20 17:53:45,854 - INFO - Epoch 1/50, Batch 1100/1426, Loss: 0.6031, Acc: 0.7969
+2025-06-20 17:53:47,075 - INFO - Epoch 1/50, Batch 1200/1426, Loss: 0.6533, Acc: 0.7891
+2025-06-20 17:53:48,301 - INFO - Epoch 1/50, Batch 1300/1426, Loss: 0.6351, Acc: 0.8203
+2025-06-20 17:53:49,522 - INFO - Epoch 1/50, Batch 1400/1426, Loss: 0.6464, Acc: 0.7734
+2025-06-20 17:53:50,997 - INFO - Epoch 1/50 completed in 22.23 seconds
+2025-06-20 17:53:50,997 - INFO -   Train Loss: 0.7771, Val Loss: 0.6834
+2025-06-20 17:53:50,997 - INFO -   Train Acc: 0.7211, Val Acc: 0.7474
+2025-06-20 17:53:51,007 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175350.pth (Val Loss: 0.6834, Val Acc: 0.7474)
+2025-06-20 17:53:51,024 - INFO - Epoch 2/50, Batch 0/1426, Loss: 0.5198, Acc: 0.8047
+2025-06-20 17:53:52,178 - INFO - Epoch 2/50, Batch 100/1426, Loss: 0.6102, Acc: 0.8359
+2025-06-20 17:53:53,488 - INFO - Epoch 2/50, Batch 200/1426, Loss: 0.6747, Acc: 0.7734
+2025-06-20 17:53:54,664 - INFO - Epoch 2/50, Batch 300/1426, Loss: 0.4332, Acc: 0.8672
+2025-06-20 17:53:55,860 - INFO - Epoch 2/50, Batch 400/1426, Loss: 0.5826, Acc: 0.7812
+2025-06-20 17:53:57,066 - INFO - Epoch 2/50, Batch 500/1426, Loss: 0.5528, Acc: 0.8281
+2025-06-20 17:53:58,270 - INFO - Epoch 2/50, Batch 600/1426, Loss: 0.5098, Acc: 0.8438
+2025-06-20 17:53:59,592 - INFO - Epoch 2/50, Batch 700/1426, Loss: 0.5557, Acc: 0.8281
+2025-06-20 17:54:00,816 - INFO - Epoch 2/50, Batch 800/1426, Loss: 0.5331, Acc: 0.8203
+2025-06-20 17:54:02,014 - INFO - Epoch 2/50, Batch 900/1426, Loss: 0.4282, Acc: 0.8828
+2025-06-20 17:54:03,404 - INFO - Epoch 2/50, Batch 1000/1426, Loss: 0.4091, Acc: 0.8828
+2025-06-20 17:54:04,625 - INFO - Epoch 2/50, Batch 1100/1426, Loss: 0.4640, Acc: 0.8516
+2025-06-20 17:54:05,854 - INFO - Epoch 2/50, Batch 1200/1426, Loss: 0.6721, Acc: 0.7344
+2025-06-20 17:54:07,053 - INFO - Epoch 2/50, Batch 1300/1426, Loss: 0.5518, Acc: 0.8281
+2025-06-20 17:54:08,311 - INFO - Epoch 2/50, Batch 1400/1426, Loss: 0.4286, Acc: 0.8984
+2025-06-20 17:54:09,972 - INFO - Epoch 2/50 completed in 18.96 seconds
+2025-06-20 17:54:09,973 - INFO -   Train Loss: 0.5384, Val Loss: 0.5811
+2025-06-20 17:54:09,973 - INFO -   Train Acc: 0.8153, Val Acc: 0.7948
+2025-06-20 17:54:09,985 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175409.pth (Val Loss: 0.5811, Val Acc: 0.7948)
+2025-06-20 17:54:10,005 - INFO - Epoch 3/50, Batch 0/1426, Loss: 0.5225, Acc: 0.7891
+2025-06-20 17:54:11,236 - INFO - Epoch 3/50, Batch 100/1426, Loss: 0.4778, Acc: 0.8281
+2025-06-20 17:54:12,416 - INFO - Epoch 3/50, Batch 200/1426, Loss: 0.5233, Acc: 0.7969
+2025-06-20 17:54:13,596 - INFO - Epoch 3/50, Batch 300/1426, Loss: 0.4989, Acc: 0.8125
+2025-06-20 17:54:14,819 - INFO - Epoch 3/50, Batch 400/1426, Loss: 0.4239, Acc: 0.8828
+2025-06-20 17:54:16,175 - INFO - Epoch 3/50, Batch 500/1426, Loss: 0.3693, Acc: 0.8672
+2025-06-20 17:54:17,415 - INFO - Epoch 3/50, Batch 600/1426, Loss: 0.3412, Acc: 0.8906
+2025-06-20 17:54:18,645 - INFO - Epoch 3/50, Batch 700/1426, Loss: 0.4416, Acc: 0.8672
+2025-06-20 17:54:19,885 - INFO - Epoch 3/50, Batch 800/1426, Loss: 0.4971, Acc: 0.8047
+2025-06-20 17:54:21,143 - INFO - Epoch 3/50, Batch 900/1426, Loss: 0.4826, Acc: 0.8281
+2025-06-20 17:54:22,379 - INFO - Epoch 3/50, Batch 1000/1426, Loss: 0.3879, Acc: 0.8828
+2025-06-20 17:54:23,601 - INFO - Epoch 3/50, Batch 1100/1426, Loss: 0.3920, Acc: 0.8672
+2025-06-20 17:54:25,099 - INFO - Epoch 3/50, Batch 1200/1426, Loss: 0.5245, Acc: 0.7969
+2025-06-20 17:54:26,407 - INFO - Epoch 3/50, Batch 1300/1426, Loss: 0.3910, Acc: 0.8672
+2025-06-20 17:54:28,462 - INFO - Epoch 3/50, Batch 1400/1426, Loss: 0.4300, Acc: 0.8750
+2025-06-20 17:54:30,106 - INFO - Epoch 3/50 completed in 20.12 seconds
+2025-06-20 17:54:30,106 - INFO -   Train Loss: 0.4754, Val Loss: 0.6207
+2025-06-20 17:54:30,106 - INFO -   Train Acc: 0.8381, Val Acc: 0.7817
+2025-06-20 17:54:30,106 - INFO - No improvement in validation loss. Early stop counter: 1/7
+2025-06-20 17:54:30,121 - INFO - Epoch 4/50, Batch 0/1426, Loss: 0.4219, Acc: 0.8750
+2025-06-20 17:54:31,393 - INFO - Epoch 4/50, Batch 100/1426, Loss: 0.4005, Acc: 0.8984
+2025-06-20 17:54:32,788 - INFO - Epoch 4/50, Batch 200/1426, Loss: 0.4011, Acc: 0.8672
+2025-06-20 17:54:34,062 - INFO - Epoch 4/50, Batch 300/1426, Loss: 0.5234, Acc: 0.8203
+2025-06-20 17:54:35,292 - INFO - Epoch 4/50, Batch 400/1426, Loss: 0.4464, Acc: 0.8281
+2025-06-20 17:54:36,615 - INFO - Epoch 4/50, Batch 500/1426, Loss: 0.5286, Acc: 0.8047
+2025-06-20 17:54:37,882 - INFO - Epoch 4/50, Batch 600/1426, Loss: 0.4240, Acc: 0.8516
+2025-06-20 17:54:39,248 - INFO - Epoch 4/50, Batch 700/1426, Loss: 0.4498, Acc: 0.8516
+2025-06-20 17:54:40,494 - INFO - Epoch 4/50, Batch 800/1426, Loss: 0.3108, Acc: 0.9141
+2025-06-20 17:54:41,769 - INFO - Epoch 4/50, Batch 900/1426, Loss: 0.4415, Acc: 0.8281
+2025-06-20 17:54:43,040 - INFO - Epoch 4/50, Batch 1000/1426, Loss: 0.3796, Acc: 0.8750
+2025-06-20 17:54:44,295 - INFO - Epoch 4/50, Batch 1100/1426, Loss: 0.3629, Acc: 0.8672
+2025-06-20 17:54:46,685 - INFO - Epoch 4/50, Batch 1200/1426, Loss: 0.4787, Acc: 0.8281
+2025-06-20 17:54:47,960 - INFO - Epoch 4/50, Batch 1300/1426, Loss: 0.3929, Acc: 0.8906
+2025-06-20 17:54:49,344 - INFO - Epoch 4/50, Batch 1400/1426, Loss: 0.5438, Acc: 0.8125
+2025-06-20 17:54:50,921 - INFO - Epoch 4/50 completed in 20.81 seconds
+2025-06-20 17:54:50,921 - INFO -   Train Loss: 0.4371, Val Loss: 0.5101
+2025-06-20 17:54:50,921 - INFO -   Train Acc: 0.8540, Val Acc: 0.8181
+2025-06-20 17:54:50,932 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175450.pth (Val Loss: 0.5101, Val Acc: 0.8181)
+2025-06-20 17:54:50,950 - INFO - Epoch 5/50, Batch 0/1426, Loss: 0.4708, Acc: 0.8516
+2025-06-20 17:54:52,224 - INFO - Epoch 5/50, Batch 100/1426, Loss: 0.3982, Acc: 0.8750
+2025-06-20 17:54:53,485 - INFO - Epoch 5/50, Batch 200/1426, Loss: 0.4255, Acc: 0.8594
+2025-06-20 17:54:55,139 - INFO - Epoch 5/50, Batch 300/1426, Loss: 0.4545, Acc: 0.8516
+2025-06-20 17:54:57,322 - INFO - Epoch 5/50, Batch 400/1426, Loss: 0.3469, Acc: 0.8672
+2025-06-20 17:54:58,561 - INFO - Epoch 5/50, Batch 500/1426, Loss: 0.3714, Acc: 0.8828
+2025-06-20 17:54:59,810 - INFO - Epoch 5/50, Batch 600/1426, Loss: 0.3225, Acc: 0.9219
+2025-06-20 17:55:01,043 - INFO - Epoch 5/50, Batch 700/1426, Loss: 0.3877, Acc: 0.8828
+2025-06-20 17:55:02,297 - INFO - Epoch 5/50, Batch 800/1426, Loss: 0.4855, Acc: 0.8438
+2025-06-20 17:55:03,592 - INFO - Epoch 5/50, Batch 900/1426, Loss: 0.4919, Acc: 0.8359
+2025-06-20 17:55:04,820 - INFO - Epoch 5/50, Batch 1000/1426, Loss: 0.3537, Acc: 0.8750
+2025-06-20 17:55:06,078 - INFO - Epoch 5/50, Batch 1100/1426, Loss: 0.5608, Acc: 0.8438
+2025-06-20 17:55:07,350 - INFO - Epoch 5/50, Batch 1200/1426, Loss: 0.3939, Acc: 0.8438
+2025-06-20 17:55:08,639 - INFO - Epoch 5/50, Batch 1300/1426, Loss: 0.4253, Acc: 0.8750
+2025-06-20 17:55:09,923 - INFO - Epoch 5/50, Batch 1400/1426, Loss: 0.3583, Acc: 0.9062
+2025-06-20 17:55:11,350 - INFO - Epoch 5/50 completed in 20.42 seconds
+2025-06-20 17:55:11,351 - INFO -   Train Loss: 0.4159, Val Loss: 0.4836
+2025-06-20 17:55:11,351 - INFO -   Train Acc: 0.8631, Val Acc: 0.8314
+2025-06-20 17:55:11,361 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175511.pth (Val Loss: 0.4836, Val Acc: 0.8314)
+2025-06-20 17:55:11,381 - INFO - Epoch 6/50, Batch 0/1426, Loss: 0.3533, Acc: 0.9141
+2025-06-20 17:55:12,648 - INFO - Epoch 6/50, Batch 100/1426, Loss: 0.3551, Acc: 0.8828
+2025-06-20 17:55:13,937 - INFO - Epoch 6/50, Batch 200/1426, Loss: 0.3741, Acc: 0.8984
+2025-06-20 17:55:15,216 - INFO - Epoch 6/50, Batch 300/1426, Loss: 0.2762, Acc: 0.8906
+2025-06-20 17:55:16,481 - INFO - Epoch 6/50, Batch 400/1426, Loss: 0.4299, Acc: 0.8672
+2025-06-20 17:55:17,752 - INFO - Epoch 6/50, Batch 500/1426, Loss: 0.4678, Acc: 0.8359
+2025-06-20 17:55:20,077 - INFO - Epoch 6/50, Batch 600/1426, Loss: 0.4015, Acc: 0.8750
+2025-06-20 17:55:21,375 - INFO - Epoch 6/50, Batch 700/1426, Loss: 0.3361, Acc: 0.8984
+2025-06-20 17:55:22,668 - INFO - Epoch 6/50, Batch 800/1426, Loss: 0.3250, Acc: 0.9062
+2025-06-20 17:55:24,002 - INFO - Epoch 6/50, Batch 900/1426, Loss: 0.4522, Acc: 0.8750
+2025-06-20 17:55:25,391 - INFO - Epoch 6/50, Batch 1000/1426, Loss: 0.3361, Acc: 0.8984
+2025-06-20 17:55:26,754 - INFO - Epoch 6/50, Batch 1100/1426, Loss: 0.3881, Acc: 0.8594
+2025-06-20 17:55:28,113 - INFO - Epoch 6/50, Batch 1200/1426, Loss: 0.3823, Acc: 0.8906
+2025-06-20 17:55:29,380 - INFO - Epoch 6/50, Batch 1300/1426, Loss: 0.3326, Acc: 0.9062
+2025-06-20 17:55:30,680 - INFO - Epoch 6/50, Batch 1400/1426, Loss: 0.4174, Acc: 0.8594
+2025-06-20 17:55:32,109 - INFO - Epoch 6/50 completed in 20.75 seconds
+2025-06-20 17:55:32,109 - INFO -   Train Loss: 0.3986, Val Loss: 0.4990
+2025-06-20 17:55:32,109 - INFO -   Train Acc: 0.8704, Val Acc: 0.8238
+2025-06-20 17:55:32,109 - INFO - No improvement in validation loss. Early stop counter: 1/7
+2025-06-20 17:55:32,127 - INFO - Epoch 7/50, Batch 0/1426, Loss: 0.4265, Acc: 0.8359
+2025-06-20 17:55:33,385 - INFO - Epoch 7/50, Batch 100/1426, Loss: 0.3405, Acc: 0.9219
+2025-06-20 17:55:34,697 - INFO - Epoch 7/50, Batch 200/1426, Loss: 0.4469, Acc: 0.8750
+2025-06-20 17:55:36,028 - INFO - Epoch 7/50, Batch 300/1426, Loss: 0.5500, Acc: 0.8359
+2025-06-20 17:55:37,315 - INFO - Epoch 7/50, Batch 400/1426, Loss: 0.4162, Acc: 0.8672
+2025-06-20 17:55:38,671 - INFO - Epoch 7/50, Batch 500/1426, Loss: 0.3705, Acc: 0.8672
+2025-06-20 17:55:40,026 - INFO - Epoch 7/50, Batch 600/1426, Loss: 0.4061, Acc: 0.8672
+2025-06-20 17:55:41,395 - INFO - Epoch 7/50, Batch 700/1426, Loss: 0.4308, Acc: 0.8750
+2025-06-20 17:55:42,760 - INFO - Epoch 7/50, Batch 800/1426, Loss: 0.4174, Acc: 0.8750
+2025-06-20 17:55:44,789 - INFO - Epoch 7/50, Batch 900/1426, Loss: 0.2671, Acc: 0.9297
+2025-06-20 17:55:46,775 - INFO - Epoch 7/50, Batch 1000/1426, Loss: 0.2839, Acc: 0.8906
+2025-06-20 17:55:48,658 - INFO - Epoch 7/50, Batch 1100/1426, Loss: 0.4224, Acc: 0.8281
+2025-06-20 17:55:50,637 - INFO - Epoch 7/50, Batch 1200/1426, Loss: 0.3279, Acc: 0.8516
+2025-06-20 17:55:52,668 - INFO - Epoch 7/50, Batch 1300/1426, Loss: 0.3776, Acc: 0.8984
+2025-06-20 17:55:54,664 - INFO - Epoch 7/50, Batch 1400/1426, Loss: 0.3862, Acc: 0.8906
+2025-06-20 17:55:56,927 - INFO - Epoch 7/50 completed in 24.82 seconds
+2025-06-20 17:55:56,927 - INFO -   Train Loss: 0.3860, Val Loss: 0.4603
+2025-06-20 17:55:56,927 - INFO -   Train Acc: 0.8758, Val Acc: 0.8391
+2025-06-20 17:55:56,939 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175556.pth (Val Loss: 0.4603, Val Acc: 0.8391)
+2025-06-20 17:55:56,969 - INFO - Epoch 8/50, Batch 0/1426, Loss: 0.3006, Acc: 0.9297
+2025-06-20 17:55:59,032 - INFO - Epoch 8/50, Batch 100/1426, Loss: 0.2527, Acc: 0.9297
+2025-06-20 17:56:01,100 - INFO - Epoch 8/50, Batch 200/1426, Loss: 0.3003, Acc: 0.9062
+2025-06-20 17:56:03,170 - INFO - Epoch 8/50, Batch 300/1426, Loss: 0.4349, Acc: 0.8750
+2025-06-20 17:56:05,137 - INFO - Epoch 8/50, Batch 400/1426, Loss: 0.3017, Acc: 0.8906
+2025-06-20 17:56:07,158 - INFO - Epoch 8/50, Batch 500/1426, Loss: 0.3624, Acc: 0.8906
+2025-06-20 17:56:09,038 - INFO - Epoch 8/50, Batch 600/1426, Loss: 0.3182, Acc: 0.8828
+2025-06-20 17:56:10,874 - INFO - Epoch 8/50, Batch 700/1426, Loss: 0.3773, Acc: 0.8984
+2025-06-20 17:56:12,856 - INFO - Epoch 8/50, Batch 800/1426, Loss: 0.4225, Acc: 0.8516
+2025-06-20 17:56:14,853 - INFO - Epoch 8/50, Batch 900/1426, Loss: 0.3777, Acc: 0.8828
+2025-06-20 17:56:16,816 - INFO - Epoch 8/50, Batch 1000/1426, Loss: 0.2208, Acc: 0.9219
+2025-06-20 17:56:18,730 - INFO - Epoch 8/50, Batch 1100/1426, Loss: 0.3812, Acc: 0.8906
+2025-06-20 17:56:20,717 - INFO - Epoch 8/50, Batch 1200/1426, Loss: 0.2922, Acc: 0.9219
+2025-06-20 17:56:22,717 - INFO - Epoch 8/50, Batch 1300/1426, Loss: 0.3471, Acc: 0.8906
+2025-06-20 17:56:24,760 - INFO - Epoch 8/50, Batch 1400/1426, Loss: 0.4122, Acc: 0.8672
+2025-06-20 17:56:27,069 - INFO - Epoch 8/50 completed in 30.13 seconds
+2025-06-20 17:56:27,069 - INFO -   Train Loss: 0.3787, Val Loss: 0.4589
+2025-06-20 17:56:27,069 - INFO -   Train Acc: 0.8787, Val Acc: 0.8488
+2025-06-20 17:56:27,083 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175627.pth (Val Loss: 0.4589, Val Acc: 0.8488)
+2025-06-20 17:56:27,110 - INFO - Epoch 9/50, Batch 0/1426, Loss: 0.3670, Acc: 0.8750
+2025-06-20 17:56:29,101 - INFO - Epoch 9/50, Batch 100/1426, Loss: 0.4054, Acc: 0.8594
+2025-06-20 17:56:31,134 - INFO - Epoch 9/50, Batch 200/1426, Loss: 0.3806, Acc: 0.8828
+2025-06-20 17:56:33,189 - INFO - Epoch 9/50, Batch 300/1426, Loss: 0.3389, Acc: 0.8906
+2025-06-20 17:56:35,255 - INFO - Epoch 9/50, Batch 400/1426, Loss: 0.3286, Acc: 0.8984
+2025-06-20 17:56:37,054 - INFO - Epoch 9/50, Batch 500/1426, Loss: 0.4637, Acc: 0.8516
+2025-06-20 17:56:39,037 - INFO - Epoch 9/50, Batch 600/1426, Loss: 0.3502, Acc: 0.8906
+2025-06-20 17:56:41,025 - INFO - Epoch 9/50, Batch 700/1426, Loss: 0.4374, Acc: 0.8828
+2025-06-20 17:56:43,067 - INFO - Epoch 9/50, Batch 800/1426, Loss: 0.2896, Acc: 0.9219
+2025-06-20 17:56:45,053 - INFO - Epoch 9/50, Batch 900/1426, Loss: 0.3797, Acc: 0.8906
+2025-06-20 17:56:47,073 - INFO - Epoch 9/50, Batch 1000/1426, Loss: 0.4063, Acc: 0.8594
+2025-06-20 17:56:48,977 - INFO - Epoch 9/50, Batch 1100/1426, Loss: 0.3597, Acc: 0.8984
+2025-06-20 17:56:50,999 - INFO - Epoch 9/50, Batch 1200/1426, Loss: 0.2341, Acc: 0.9375
+2025-06-20 17:56:53,069 - INFO - Epoch 9/50, Batch 1300/1426, Loss: 0.3891, Acc: 0.8828
+2025-06-20 17:56:55,134 - INFO - Epoch 9/50, Batch 1400/1426, Loss: 0.3224, Acc: 0.8984
+2025-06-20 17:56:57,435 - INFO - Epoch 9/50 completed in 30.35 seconds
+2025-06-20 17:56:57,435 - INFO -   Train Loss: 0.3697, Val Loss: 0.4522
+2025-06-20 17:56:57,435 - INFO -   Train Acc: 0.8824, Val Acc: 0.8487
+2025-06-20 17:56:57,451 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175657.pth (Val Loss: 0.4522, Val Acc: 0.8487)
+2025-06-20 17:56:57,486 - INFO - Epoch 10/50, Batch 0/1426, Loss: 0.2854, Acc: 0.9141
+2025-06-20 17:56:59,505 - INFO - Epoch 10/50, Batch 100/1426, Loss: 0.3383, Acc: 0.9219
+2025-06-20 17:57:01,558 - INFO - Epoch 10/50, Batch 200/1426, Loss: 0.2875, Acc: 0.9062
+2025-06-20 17:57:03,573 - INFO - Epoch 10/50, Batch 300/1426, Loss: 0.4063, Acc: 0.8750
+2025-06-20 17:57:05,447 - INFO - Epoch 10/50, Batch 400/1426, Loss: 0.3064, Acc: 0.9141
+2025-06-20 17:57:07,481 - INFO - Epoch 10/50, Batch 500/1426, Loss: 0.3907, Acc: 0.8594
+2025-06-20 17:57:09,512 - INFO - Epoch 10/50, Batch 600/1426, Loss: 0.3542, Acc: 0.9062
+2025-06-20 17:57:11,495 - INFO - Epoch 10/50, Batch 700/1426, Loss: 0.3042, Acc: 0.8828
+2025-06-20 17:57:13,517 - INFO - Epoch 10/50, Batch 800/1426, Loss: 0.3554, Acc: 0.9141
+2025-06-20 17:57:15,545 - INFO - Epoch 10/50, Batch 900/1426, Loss: 0.2117, Acc: 0.9609
+2025-06-20 17:57:17,551 - INFO - Epoch 10/50, Batch 1000/1426, Loss: 0.2783, Acc: 0.9062
+2025-06-20 17:57:19,523 - INFO - Epoch 10/50, Batch 1100/1426, Loss: 0.3901, Acc: 0.8672
+2025-06-20 17:57:21,469 - INFO - Epoch 10/50, Batch 1200/1426, Loss: 0.2456, Acc: 0.9297
+2025-06-20 17:57:23,390 - INFO - Epoch 10/50, Batch 1300/1426, Loss: 0.3118, Acc: 0.8906
+2025-06-20 17:57:24,938 - INFO - Epoch 10/50, Batch 1400/1426, Loss: 0.3000, Acc: 0.8984
+2025-06-20 17:57:26,933 - INFO - Epoch 10/50 completed in 29.48 seconds
+2025-06-20 17:57:26,933 - INFO -   Train Loss: 0.3612, Val Loss: 0.4934
+2025-06-20 17:57:26,933 - INFO -   Train Acc: 0.8853, Val Acc: 0.8251
+2025-06-20 17:57:26,933 - INFO - No improvement in validation loss. Early stop counter: 1/7
+2025-06-20 17:57:26,957 - INFO - Epoch 11/50, Batch 0/1426, Loss: 0.4097, Acc: 0.8984
+2025-06-20 17:57:28,564 - INFO - Epoch 11/50, Batch 100/1426, Loss: 0.3369, Acc: 0.8828
+2025-06-20 17:57:30,231 - INFO - Epoch 11/50, Batch 200/1426, Loss: 0.3690, Acc: 0.8672
+2025-06-20 17:57:31,815 - INFO - Epoch 11/50, Batch 300/1426, Loss: 0.3383, Acc: 0.8984
+2025-06-20 17:57:33,578 - INFO - Epoch 11/50, Batch 400/1426, Loss: 0.3048, Acc: 0.9141
+2025-06-20 17:57:35,063 - INFO - Epoch 11/50, Batch 500/1426, Loss: 0.3987, Acc: 0.8828
+2025-06-20 17:57:36,528 - INFO - Epoch 11/50, Batch 600/1426, Loss: 0.3818, Acc: 0.8828
+2025-06-20 17:57:38,002 - INFO - Epoch 11/50, Batch 700/1426, Loss: 0.2379, Acc: 0.9297
+2025-06-20 17:57:39,522 - INFO - Epoch 11/50, Batch 800/1426, Loss: 0.3871, Acc: 0.8906
+2025-06-20 17:57:41,028 - INFO - Epoch 11/50, Batch 900/1426, Loss: 0.3697, Acc: 0.8828
+2025-06-20 17:57:42,502 - INFO - Epoch 11/50, Batch 1000/1426, Loss: 0.3194, Acc: 0.9219
+2025-06-20 17:57:43,980 - INFO - Epoch 11/50, Batch 1100/1426, Loss: 0.3271, Acc: 0.8984
+2025-06-20 17:57:45,466 - INFO - Epoch 11/50, Batch 1200/1426, Loss: 0.3099, Acc: 0.9141
+2025-06-20 17:57:46,937 - INFO - Epoch 11/50, Batch 1300/1426, Loss: 0.2709, Acc: 0.8984
+2025-06-20 17:57:48,423 - INFO - Epoch 11/50, Batch 1400/1426, Loss: 0.3684, Acc: 0.8828
+2025-06-20 17:57:50,241 - INFO - Epoch 11/50 completed in 23.31 seconds
+2025-06-20 17:57:50,241 - INFO -   Train Loss: 0.3594, Val Loss: 0.4914
+2025-06-20 17:57:50,242 - INFO -   Train Acc: 0.8871, Val Acc: 0.8153
+2025-06-20 17:57:50,242 - INFO - No improvement in validation loss. Early stop counter: 2/7
+2025-06-20 17:57:50,263 - INFO - Epoch 12/50, Batch 0/1426, Loss: 0.4384, Acc: 0.8828
+2025-06-20 17:57:51,572 - INFO - Epoch 12/50, Batch 100/1426, Loss: 0.2951, Acc: 0.9219
+2025-06-20 17:57:53,020 - INFO - Epoch 12/50, Batch 200/1426, Loss: 0.3869, Acc: 0.8906
+2025-06-20 17:57:54,528 - INFO - Epoch 12/50, Batch 300/1426, Loss: 0.4795, Acc: 0.8438
+2025-06-20 17:57:56,026 - INFO - Epoch 12/50, Batch 400/1426, Loss: 0.2847, Acc: 0.9141
+2025-06-20 17:57:57,552 - INFO - Epoch 12/50, Batch 500/1426, Loss: 0.2946, Acc: 0.9062
+2025-06-20 17:57:59,041 - INFO - Epoch 12/50, Batch 600/1426, Loss: 0.3914, Acc: 0.8750
+2025-06-20 17:58:00,532 - INFO - Epoch 12/50, Batch 700/1426, Loss: 0.3728, Acc: 0.8984
+2025-06-20 17:58:02,012 - INFO - Epoch 12/50, Batch 800/1426, Loss: 0.3896, Acc: 0.8828
+2025-06-20 17:58:03,533 - INFO - Epoch 12/50, Batch 900/1426, Loss: 0.3210, Acc: 0.8984
+2025-06-20 17:58:05,032 - INFO - Epoch 12/50, Batch 1000/1426, Loss: 0.2978, Acc: 0.8828
+2025-06-20 17:58:06,526 - INFO - Epoch 12/50, Batch 1100/1426, Loss: 0.3000, Acc: 0.9297
+2025-06-20 17:58:08,005 - INFO - Epoch 12/50, Batch 1200/1426, Loss: 0.3342, Acc: 0.8750
+2025-06-20 17:58:09,490 - INFO - Epoch 12/50, Batch 1300/1426, Loss: 0.4477, Acc: 0.8438
+2025-06-20 17:58:10,977 - INFO - Epoch 12/50, Batch 1400/1426, Loss: 0.2685, Acc: 0.9219
+2025-06-20 17:58:12,711 - INFO - Epoch 12/50 completed in 22.47 seconds
+2025-06-20 17:58:12,711 - INFO -   Train Loss: 0.3538, Val Loss: 0.4595
+2025-06-20 17:58:12,711 - INFO -   Train Acc: 0.8889, Val Acc: 0.8309
+2025-06-20 17:58:12,711 - INFO - No improvement in validation loss. Early stop counter: 3/7
+2025-06-20 17:58:12,727 - INFO - Epoch 13/50, Batch 0/1426, Loss: 0.3464, Acc: 0.8906
+2025-06-20 17:58:13,997 - INFO - Epoch 13/50, Batch 100/1426, Loss: 0.3304, Acc: 0.8906
+2025-06-20 17:58:15,464 - INFO - Epoch 13/50, Batch 200/1426, Loss: 0.3490, Acc: 0.9062
+2025-06-20 17:58:16,946 - INFO - Epoch 13/50, Batch 300/1426, Loss: 0.3099, Acc: 0.8984
+2025-06-20 17:58:18,412 - INFO - Epoch 13/50, Batch 400/1426, Loss: 0.2961, Acc: 0.9141
+2025-06-20 17:58:19,897 - INFO - Epoch 13/50, Batch 500/1426, Loss: 0.5007, Acc: 0.8594
+2025-06-20 17:58:21,412 - INFO - Epoch 13/50, Batch 600/1426, Loss: 0.3732, Acc: 0.8516
+2025-06-20 17:58:22,906 - INFO - Epoch 13/50, Batch 700/1426, Loss: 0.3274, Acc: 0.9297
+2025-06-20 17:58:24,362 - INFO - Epoch 13/50, Batch 800/1426, Loss: 0.4537, Acc: 0.8516
+2025-06-20 17:58:25,849 - INFO - Epoch 13/50, Batch 900/1426, Loss: 0.1578, Acc: 0.9766
+2025-06-20 17:58:27,316 - INFO - Epoch 13/50, Batch 1000/1426, Loss: 0.3103, Acc: 0.8906
+2025-06-20 17:58:28,781 - INFO - Epoch 13/50, Batch 1100/1426, Loss: 0.2423, Acc: 0.9062
+2025-06-20 17:58:30,289 - INFO - Epoch 13/50, Batch 1200/1426, Loss: 0.2191, Acc: 0.9375
+2025-06-20 17:58:31,770 - INFO - Epoch 13/50, Batch 1300/1426, Loss: 0.3042, Acc: 0.8984
+2025-06-20 17:58:33,273 - INFO - Epoch 13/50, Batch 1400/1426, Loss: 0.3485, Acc: 0.9141
+2025-06-20 17:58:34,929 - INFO - Epoch 13/50 completed in 22.22 seconds
+2025-06-20 17:58:34,929 - INFO -   Train Loss: 0.3495, Val Loss: 0.4321
+2025-06-20 17:58:34,929 - INFO -   Train Acc: 0.8904, Val Acc: 0.8489
+2025-06-20 17:58:34,939 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175834.pth (Val Loss: 0.4321, Val Acc: 0.8489)
+2025-06-20 17:58:34,957 - INFO - Epoch 14/50, Batch 0/1426, Loss: 0.3058, Acc: 0.9141
+2025-06-20 17:58:36,331 - INFO - Epoch 14/50, Batch 100/1426, Loss: 0.3384, Acc: 0.8984
+2025-06-20 17:58:37,833 - INFO - Epoch 14/50, Batch 200/1426, Loss: 0.3048, Acc: 0.9062
+2025-06-20 17:58:39,428 - INFO - Epoch 14/50, Batch 300/1426, Loss: 0.2991, Acc: 0.9219
+2025-06-20 17:58:41,044 - INFO - Epoch 14/50, Batch 400/1426, Loss: 0.2625, Acc: 0.9375
+2025-06-20 17:58:42,610 - INFO - Epoch 14/50, Batch 500/1426, Loss: 0.3686, Acc: 0.8672
+2025-06-20 17:58:44,182 - INFO - Epoch 14/50, Batch 600/1426, Loss: 0.2767, Acc: 0.9375
+2025-06-20 17:58:45,689 - INFO - Epoch 14/50, Batch 700/1426, Loss: 0.2905, Acc: 0.8828
+2025-06-20 17:58:47,151 - INFO - Epoch 14/50, Batch 800/1426, Loss: 0.3186, Acc: 0.9062
+2025-06-20 17:58:48,643 - INFO - Epoch 14/50, Batch 900/1426, Loss: 0.4587, Acc: 0.8359
+2025-06-20 17:58:50,154 - INFO - Epoch 14/50, Batch 1000/1426, Loss: 0.2831, Acc: 0.9219
+2025-06-20 17:58:51,644 - INFO - Epoch 14/50, Batch 1100/1426, Loss: 0.2086, Acc: 0.9453
+2025-06-20 17:58:53,122 - INFO - Epoch 14/50, Batch 1200/1426, Loss: 0.3765, Acc: 0.8906
+2025-06-20 17:58:54,607 - INFO - Epoch 14/50, Batch 1300/1426, Loss: 0.3749, Acc: 0.8828
+2025-06-20 17:58:56,088 - INFO - Epoch 14/50, Batch 1400/1426, Loss: 0.4395, Acc: 0.8516
+2025-06-20 17:58:57,634 - INFO - Epoch 14/50 completed in 22.69 seconds
+2025-06-20 17:58:57,634 - INFO -   Train Loss: 0.3442, Val Loss: 0.4300
+2025-06-20 17:58:57,634 - INFO -   Train Acc: 0.8923, Val Acc: 0.8495
+2025-06-20 17:58:57,643 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_175857.pth (Val Loss: 0.4300, Val Acc: 0.8495)
+2025-06-20 17:58:57,661 - INFO - Epoch 15/50, Batch 0/1426, Loss: 0.3138, Acc: 0.8906
+2025-06-20 17:58:59,303 - INFO - Epoch 15/50, Batch 100/1426, Loss: 0.3231, Acc: 0.9219
+2025-06-20 17:59:00,806 - INFO - Epoch 15/50, Batch 200/1426, Loss: 0.3408, Acc: 0.9062
+2025-06-20 17:59:02,287 - INFO - Epoch 15/50, Batch 300/1426, Loss: 0.3647, Acc: 0.8828
+2025-06-20 17:59:03,828 - INFO - Epoch 15/50, Batch 400/1426, Loss: 0.3531, Acc: 0.8984
+2025-06-20 17:59:05,383 - INFO - Epoch 15/50, Batch 500/1426, Loss: 0.3327, Acc: 0.9062
+2025-06-20 17:59:06,911 - INFO - Epoch 15/50, Batch 600/1426, Loss: 0.3415, Acc: 0.8906
+2025-06-20 17:59:08,597 - INFO - Epoch 15/50, Batch 700/1426, Loss: 0.3182, Acc: 0.8984
+2025-06-20 17:59:10,173 - INFO - Epoch 15/50, Batch 800/1426, Loss: 0.3468, Acc: 0.8906
+2025-06-20 17:59:11,924 - INFO - Epoch 15/50, Batch 900/1426, Loss: 0.3750, Acc: 0.8750
+2025-06-20 17:59:13,973 - INFO - Epoch 15/50, Batch 1000/1426, Loss: 0.3233, Acc: 0.8984
+2025-06-20 17:59:16,051 - INFO - Epoch 15/50, Batch 1100/1426, Loss: 0.3066, Acc: 0.8906
+2025-06-20 17:59:18,159 - INFO - Epoch 15/50, Batch 1200/1426, Loss: 0.3613, Acc: 0.8672
+2025-06-20 17:59:20,276 - INFO - Epoch 15/50, Batch 1300/1426, Loss: 0.3981, Acc: 0.8750
+2025-06-20 17:59:22,289 - INFO - Epoch 15/50, Batch 1400/1426, Loss: 0.4033, Acc: 0.8672
+2025-06-20 17:59:24,539 - INFO - Epoch 15/50 completed in 26.90 seconds
+2025-06-20 17:59:24,540 - INFO -   Train Loss: 0.3405, Val Loss: 0.4895
+2025-06-20 17:59:24,540 - INFO -   Train Acc: 0.8933, Val Acc: 0.8225
+2025-06-20 17:59:24,540 - INFO - No improvement in validation loss. Early stop counter: 1/7
+2025-06-20 17:59:24,566 - INFO - Epoch 16/50, Batch 0/1426, Loss: 0.3110, Acc: 0.9062
+2025-06-20 17:59:26,612 - INFO - Epoch 16/50, Batch 100/1426, Loss: 0.3510, Acc: 0.8984
+2025-06-20 17:59:28,693 - INFO - Epoch 16/50, Batch 200/1426, Loss: 0.2287, Acc: 0.9219
+2025-06-20 17:59:30,745 - INFO - Epoch 16/50, Batch 300/1426, Loss: 0.3591, Acc: 0.8906
+2025-06-20 17:59:32,855 - INFO - Epoch 16/50, Batch 400/1426, Loss: 0.4172, Acc: 0.8516
+2025-06-20 17:59:35,022 - INFO - Epoch 16/50, Batch 500/1426, Loss: 0.3720, Acc: 0.8594
+2025-06-20 17:59:37,082 - INFO - Epoch 16/50, Batch 600/1426, Loss: 0.3094, Acc: 0.8984
+2025-06-20 17:59:39,151 - INFO - Epoch 16/50, Batch 700/1426, Loss: 0.3169, Acc: 0.9062
+2025-06-20 17:59:41,191 - INFO - Epoch 16/50, Batch 800/1426, Loss: 0.3141, Acc: 0.8984
+2025-06-20 17:59:43,339 - INFO - Epoch 16/50, Batch 900/1426, Loss: 0.3853, Acc: 0.8359
+2025-06-20 17:59:45,355 - INFO - Epoch 16/50, Batch 1000/1426, Loss: 0.3971, Acc: 0.8750
+2025-06-20 17:59:47,412 - INFO - Epoch 16/50, Batch 1100/1426, Loss: 0.3795, Acc: 0.8750
+2025-06-20 17:59:49,531 - INFO - Epoch 16/50, Batch 1200/1426, Loss: 0.2711, Acc: 0.9062
+2025-06-20 17:59:51,492 - INFO - Epoch 16/50, Batch 1300/1426, Loss: 0.3843, Acc: 0.8828
+2025-06-20 17:59:53,717 - INFO - Epoch 16/50, Batch 1400/1426, Loss: 0.2688, Acc: 0.9062
+2025-06-20 17:59:56,137 - INFO - Epoch 16/50 completed in 31.60 seconds
+2025-06-20 17:59:56,137 - INFO -   Train Loss: 0.3372, Val Loss: 0.4487
+2025-06-20 17:59:56,137 - INFO -   Train Acc: 0.8955, Val Acc: 0.8442
+2025-06-20 17:59:56,137 - INFO - No improvement in validation loss. Early stop counter: 2/7
+2025-06-20 17:59:56,162 - INFO - Epoch 17/50, Batch 0/1426, Loss: 0.2762, Acc: 0.9141
+2025-06-20 17:59:58,252 - INFO - Epoch 17/50, Batch 100/1426, Loss: 0.3453, Acc: 0.9141
+2025-06-20 18:00:00,390 - INFO - Epoch 17/50, Batch 200/1426, Loss: 0.3286, Acc: 0.8906
+2025-06-20 18:00:02,532 - INFO - Epoch 17/50, Batch 300/1426, Loss: 0.3220, Acc: 0.9141
+2025-06-20 18:00:04,658 - INFO - Epoch 17/50, Batch 400/1426, Loss: 0.2445, Acc: 0.9297
+2025-06-20 18:00:06,767 - INFO - Epoch 17/50, Batch 500/1426, Loss: 0.2798, Acc: 0.9062
+2025-06-20 18:00:08,849 - INFO - Epoch 17/50, Batch 600/1426, Loss: 0.3170, Acc: 0.9141
+2025-06-20 18:00:10,938 - INFO - Epoch 17/50, Batch 700/1426, Loss: 0.4382, Acc: 0.8672
+2025-06-20 18:00:13,005 - INFO - Epoch 17/50, Batch 800/1426, Loss: 0.3582, Acc: 0.8594
+2025-06-20 18:00:15,025 - INFO - Epoch 17/50, Batch 900/1426, Loss: 0.4030, Acc: 0.8828
+2025-06-20 18:00:16,992 - INFO - Epoch 17/50, Batch 1000/1426, Loss: 0.2810, Acc: 0.9062
+2025-06-20 18:00:18,881 - INFO - Epoch 17/50, Batch 1100/1426, Loss: 0.3467, Acc: 0.8828
+2025-06-20 18:00:20,919 - INFO - Epoch 17/50, Batch 1200/1426, Loss: 0.2929, Acc: 0.8984
+2025-06-20 18:00:22,986 - INFO - Epoch 17/50, Batch 1300/1426, Loss: 0.3785, Acc: 0.8828
+2025-06-20 18:00:24,626 - INFO - Epoch 17/50, Batch 1400/1426, Loss: 0.3314, Acc: 0.9219
+2025-06-20 18:00:26,309 - INFO - Epoch 17/50 completed in 30.17 seconds
+2025-06-20 18:00:26,310 - INFO -   Train Loss: 0.3343, Val Loss: 0.5069
+2025-06-20 18:00:26,310 - INFO -   Train Acc: 0.8964, Val Acc: 0.8136
+2025-06-20 18:00:26,310 - INFO - No improvement in validation loss. Early stop counter: 3/7
+2025-06-20 18:00:26,330 - INFO - Epoch 18/50, Batch 0/1426, Loss: 0.3750, Acc: 0.8906
+2025-06-20 18:00:27,698 - INFO - Epoch 18/50, Batch 100/1426, Loss: 0.3411, Acc: 0.8828
+2025-06-20 18:00:29,075 - INFO - Epoch 18/50, Batch 200/1426, Loss: 0.2269, Acc: 0.9375
+2025-06-20 18:00:30,493 - INFO - Epoch 18/50, Batch 300/1426, Loss: 0.3132, Acc: 0.9141
+2025-06-20 18:00:31,869 - INFO - Epoch 18/50, Batch 400/1426, Loss: 0.3125, Acc: 0.9219
+2025-06-20 18:00:33,224 - INFO - Epoch 18/50, Batch 500/1426, Loss: 0.3278, Acc: 0.8984
+2025-06-20 18:00:34,583 - INFO - Epoch 18/50, Batch 600/1426, Loss: 0.2898, Acc: 0.8906
+2025-06-20 18:00:35,948 - INFO - Epoch 18/50, Batch 700/1426, Loss: 0.3279, Acc: 0.8906
+2025-06-20 18:00:37,346 - INFO - Epoch 18/50, Batch 800/1426, Loss: 0.3515, Acc: 0.8906
+2025-06-20 18:00:38,713 - INFO - Epoch 18/50, Batch 900/1426, Loss: 0.2916, Acc: 0.9062
+2025-06-20 18:00:39,946 - INFO - Epoch 18/50, Batch 1000/1426, Loss: 0.3229, Acc: 0.8828
+2025-06-20 18:00:41,189 - INFO - Epoch 18/50, Batch 1100/1426, Loss: 0.2520, Acc: 0.9219
+2025-06-20 18:00:42,527 - INFO - Epoch 18/50, Batch 1200/1426, Loss: 0.3344, Acc: 0.9219
+2025-06-20 18:00:43,877 - INFO - Epoch 18/50, Batch 1300/1426, Loss: 0.3088, Acc: 0.8984
+2025-06-20 18:00:45,221 - INFO - Epoch 18/50, Batch 1400/1426, Loss: 0.2286, Acc: 0.9375
+2025-06-20 18:00:46,852 - INFO - Epoch 18/50 completed in 20.54 seconds
+2025-06-20 18:00:46,852 - INFO -   Train Loss: 0.3327, Val Loss: 0.4473
+2025-06-20 18:00:46,852 - INFO -   Train Acc: 0.8966, Val Acc: 0.8370
+2025-06-20 18:00:46,852 - INFO - No improvement in validation loss. Early stop counter: 4/7
+2025-06-20 18:00:46,868 - INFO - Epoch 19/50, Batch 0/1426, Loss: 0.1782, Acc: 0.9609
+2025-06-20 18:00:48,195 - INFO - Epoch 19/50, Batch 100/1426, Loss: 0.3305, Acc: 0.9062
+2025-06-20 18:00:49,524 - INFO - Epoch 19/50, Batch 200/1426, Loss: 0.2816, Acc: 0.9141
+2025-06-20 18:00:50,852 - INFO - Epoch 19/50, Batch 300/1426, Loss: 0.2991, Acc: 0.9297
+2025-06-20 18:00:52,179 - INFO - Epoch 19/50, Batch 400/1426, Loss: 0.3369, Acc: 0.8906
+2025-06-20 18:00:53,510 - INFO - Epoch 19/50, Batch 500/1426, Loss: 0.2932, Acc: 0.9297
+2025-06-20 18:00:54,838 - INFO - Epoch 19/50, Batch 600/1426, Loss: 0.3709, Acc: 0.8984
+2025-06-20 18:00:56,206 - INFO - Epoch 19/50, Batch 700/1426, Loss: 0.2925, Acc: 0.9062
+2025-06-20 18:00:57,654 - INFO - Epoch 19/50, Batch 800/1426, Loss: 0.3041, Acc: 0.9062
+2025-06-20 18:00:58,998 - INFO - Epoch 19/50, Batch 900/1426, Loss: 0.2695, Acc: 0.9141
+2025-06-20 18:01:00,170 - INFO - Epoch 19/50, Batch 1000/1426, Loss: 0.2971, Acc: 0.9219
+2025-06-20 18:01:01,534 - INFO - Epoch 19/50, Batch 1100/1426, Loss: 0.5177, Acc: 0.8203
+2025-06-20 18:01:02,950 - INFO - Epoch 19/50, Batch 1200/1426, Loss: 0.2259, Acc: 0.9297
+2025-06-20 18:01:04,293 - INFO - Epoch 19/50, Batch 1300/1426, Loss: 0.3429, Acc: 0.8828
+2025-06-20 18:01:05,626 - INFO - Epoch 19/50, Batch 1400/1426, Loss: 0.3751, Acc: 0.8984
+2025-06-20 18:01:07,299 - INFO - Epoch 19/50 completed in 20.45 seconds
+2025-06-20 18:01:07,299 - INFO -   Train Loss: 0.3299, Val Loss: 0.4382
+2025-06-20 18:01:07,300 - INFO -   Train Acc: 0.8984, Val Acc: 0.8530
+2025-06-20 18:01:07,300 - INFO - No improvement in validation loss. Early stop counter: 5/7
+2025-06-20 18:01:07,323 - INFO - Epoch 20/50, Batch 0/1426, Loss: 0.3094, Acc: 0.9141
+2025-06-20 18:01:08,765 - INFO - Epoch 20/50, Batch 100/1426, Loss: 0.2700, Acc: 0.8984
+2025-06-20 18:01:10,191 - INFO - Epoch 20/50, Batch 200/1426, Loss: 0.2849, Acc: 0.9375
+2025-06-20 18:01:11,600 - INFO - Epoch 20/50, Batch 300/1426, Loss: 0.2539, Acc: 0.9297
+2025-06-20 18:01:12,977 - INFO - Epoch 20/50, Batch 400/1426, Loss: 0.3552, Acc: 0.8750
+2025-06-20 18:01:14,318 - INFO - Epoch 20/50, Batch 500/1426, Loss: 0.3015, Acc: 0.8828
+2025-06-20 18:01:15,661 - INFO - Epoch 20/50, Batch 600/1426, Loss: 0.3429, Acc: 0.8984
+2025-06-20 18:01:17,010 - INFO - Epoch 20/50, Batch 700/1426, Loss: 0.2362, Acc: 0.9297
+2025-06-20 18:01:18,516 - INFO - Epoch 20/50, Batch 800/1426, Loss: 0.4038, Acc: 0.8750
+2025-06-20 18:01:19,682 - INFO - Epoch 20/50, Batch 900/1426, Loss: 0.2433, Acc: 0.9062
+2025-06-20 18:01:21,055 - INFO - Epoch 20/50, Batch 1000/1426, Loss: 0.3307, Acc: 0.8906
+2025-06-20 18:01:22,435 - INFO - Epoch 20/50, Batch 1100/1426, Loss: 0.3413, Acc: 0.8984
+2025-06-20 18:01:23,784 - INFO - Epoch 20/50, Batch 1200/1426, Loss: 0.2804, Acc: 0.9297
+2025-06-20 18:01:25,112 - INFO - Epoch 20/50, Batch 1300/1426, Loss: 0.2488, Acc: 0.9297
+2025-06-20 18:01:26,432 - INFO - Epoch 20/50, Batch 1400/1426, Loss: 0.3380, Acc: 0.8984
+2025-06-20 18:01:28,023 - INFO - Epoch 20/50 completed in 20.72 seconds
+2025-06-20 18:01:28,023 - INFO -   Train Loss: 0.3278, Val Loss: 0.4415
+2025-06-20 18:01:28,023 - INFO -   Train Acc: 0.8994, Val Acc: 0.8393
+2025-06-20 18:01:28,023 - INFO - No improvement in validation loss. Early stop counter: 6/7
+2025-06-20 18:01:28,045 - INFO - Epoch 21/50, Batch 0/1426, Loss: 0.3033, Acc: 0.9062
+2025-06-20 18:01:29,374 - INFO - Epoch 21/50, Batch 100/1426, Loss: 0.2905, Acc: 0.9062
+2025-06-20 18:01:30,707 - INFO - Epoch 21/50, Batch 200/1426, Loss: 0.2120, Acc: 0.9453
+2025-06-20 18:01:32,069 - INFO - Epoch 21/50, Batch 300/1426, Loss: 0.3068, Acc: 0.9062
+2025-06-20 18:01:33,416 - INFO - Epoch 21/50, Batch 400/1426, Loss: 0.3724, Acc: 0.8750
+2025-06-20 18:01:34,776 - INFO - Epoch 21/50, Batch 500/1426, Loss: 0.2512, Acc: 0.9219
+2025-06-20 18:01:36,138 - INFO - Epoch 21/50, Batch 600/1426, Loss: 0.3110, Acc: 0.9297
+2025-06-20 18:01:37,480 - INFO - Epoch 21/50, Batch 700/1426, Loss: 0.1825, Acc: 0.9375
+2025-06-20 18:01:38,684 - INFO - Epoch 21/50, Batch 800/1426, Loss: 0.2154, Acc: 0.9375
+2025-06-20 18:01:39,890 - INFO - Epoch 21/50, Batch 900/1426, Loss: 0.3645, Acc: 0.8672
+2025-06-20 18:01:41,248 - INFO - Epoch 21/50, Batch 1000/1426, Loss: 0.3813, Acc: 0.8594
+2025-06-20 18:01:42,589 - INFO - Epoch 21/50, Batch 1100/1426, Loss: 0.2702, Acc: 0.9531
+2025-06-20 18:01:43,938 - INFO - Epoch 21/50, Batch 1200/1426, Loss: 0.3796, Acc: 0.8828
+2025-06-20 18:01:45,320 - INFO - Epoch 21/50, Batch 1300/1426, Loss: 0.2126, Acc: 0.9453
+2025-06-20 18:01:46,692 - INFO - Epoch 21/50, Batch 1400/1426, Loss: 0.5089, Acc: 0.8359
+2025-06-20 18:01:48,332 - INFO - Epoch 21/50 completed in 20.31 seconds
+2025-06-20 18:01:48,332 - INFO -   Train Loss: 0.3250, Val Loss: 0.4285
+2025-06-20 18:01:48,332 - INFO -   Train Acc: 0.9001, Val Acc: 0.8525
+2025-06-20 18:01:48,343 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_180148.pth (Val Loss: 0.4285, Val Acc: 0.8525)
+2025-06-20 18:01:48,360 - INFO - Epoch 22/50, Batch 0/1426, Loss: 0.2606, Acc: 0.9297
+2025-06-20 18:01:49,732 - INFO - Epoch 22/50, Batch 100/1426, Loss: 0.2737, Acc: 0.9219
+2025-06-20 18:01:51,133 - INFO - Epoch 22/50, Batch 200/1426, Loss: 0.3443, Acc: 0.8672
+2025-06-20 18:01:52,632 - INFO - Epoch 22/50, Batch 300/1426, Loss: 0.3927, Acc: 0.8516
+2025-06-20 18:01:54,048 - INFO - Epoch 22/50, Batch 400/1426, Loss: 0.3147, Acc: 0.8750
+2025-06-20 18:01:55,463 - INFO - Epoch 22/50, Batch 500/1426, Loss: 0.2868, Acc: 0.9219
+2025-06-20 18:01:56,881 - INFO - Epoch 22/50, Batch 600/1426, Loss: 0.3307, Acc: 0.8984
+2025-06-20 18:01:58,260 - INFO - Epoch 22/50, Batch 700/1426, Loss: 0.3367, Acc: 0.9062
+2025-06-20 18:01:59,861 - INFO - Epoch 22/50, Batch 800/1426, Loss: 0.3050, Acc: 0.9062
+2025-06-20 18:02:01,300 - INFO - Epoch 22/50, Batch 900/1426, Loss: 0.3824, Acc: 0.8672
+2025-06-20 18:02:02,708 - INFO - Epoch 22/50, Batch 1000/1426, Loss: 0.3357, Acc: 0.8984
+2025-06-20 18:02:04,083 - INFO - Epoch 22/50, Batch 1100/1426, Loss: 0.3412, Acc: 0.9219
+2025-06-20 18:02:05,421 - INFO - Epoch 22/50, Batch 1200/1426, Loss: 0.3848, Acc: 0.9141
+2025-06-20 18:02:06,767 - INFO - Epoch 22/50, Batch 1300/1426, Loss: 0.2550, Acc: 0.9062
+2025-06-20 18:02:08,108 - INFO - Epoch 22/50, Batch 1400/1426, Loss: 0.2358, Acc: 0.9609
+2025-06-20 18:02:09,806 - INFO - Epoch 22/50 completed in 21.46 seconds
+2025-06-20 18:02:09,806 - INFO -   Train Loss: 0.3221, Val Loss: 0.4335
+2025-06-20 18:02:09,806 - INFO -   Train Acc: 0.9018, Val Acc: 0.8490
+2025-06-20 18:02:09,806 - INFO - No improvement in validation loss. Early stop counter: 1/7
+2025-06-20 18:02:09,827 - INFO - Epoch 23/50, Batch 0/1426, Loss: 0.3001, Acc: 0.8984
+2025-06-20 18:02:11,175 - INFO - Epoch 23/50, Batch 100/1426, Loss: 0.2713, Acc: 0.9219
+2025-06-20 18:02:12,537 - INFO - Epoch 23/50, Batch 200/1426, Loss: 0.2685, Acc: 0.9062
+2025-06-20 18:02:13,967 - INFO - Epoch 23/50, Batch 300/1426, Loss: 0.3791, Acc: 0.8906
+2025-06-20 18:02:15,332 - INFO - Epoch 23/50, Batch 400/1426, Loss: 0.3381, Acc: 0.9062
+2025-06-20 18:02:16,671 - INFO - Epoch 23/50, Batch 500/1426, Loss: 0.1961, Acc: 0.9453
+2025-06-20 18:02:17,884 - INFO - Epoch 23/50, Batch 600/1426, Loss: 0.3212, Acc: 0.8906
+2025-06-20 18:02:19,087 - INFO - Epoch 23/50, Batch 700/1426, Loss: 0.2894, Acc: 0.9219
+2025-06-20 18:02:20,440 - INFO - Epoch 23/50, Batch 800/1426, Loss: 0.2911, Acc: 0.9062
+2025-06-20 18:02:21,784 - INFO - Epoch 23/50, Batch 900/1426, Loss: 0.2493, Acc: 0.9062
+2025-06-20 18:02:23,237 - INFO - Epoch 23/50, Batch 1000/1426, Loss: 0.2220, Acc: 0.9297
+2025-06-20 18:02:24,705 - INFO - Epoch 23/50, Batch 1100/1426, Loss: 0.2662, Acc: 0.9297
+2025-06-20 18:02:26,019 - INFO - Epoch 23/50, Batch 1200/1426, Loss: 0.2799, Acc: 0.9297
+2025-06-20 18:02:27,354 - INFO - Epoch 23/50, Batch 1300/1426, Loss: 0.3624, Acc: 0.8828
+2025-06-20 18:02:28,705 - INFO - Epoch 23/50, Batch 1400/1426, Loss: 0.4386, Acc: 0.8516
+2025-06-20 18:02:30,346 - INFO - Epoch 23/50 completed in 20.54 seconds
+2025-06-20 18:02:30,346 - INFO -   Train Loss: 0.3212, Val Loss: 0.4338
+2025-06-20 18:02:30,346 - INFO -   Train Acc: 0.9016, Val Acc: 0.8479
+2025-06-20 18:02:30,346 - INFO - No improvement in validation loss. Early stop counter: 2/7
+2025-06-20 18:02:30,365 - INFO - Epoch 24/50, Batch 0/1426, Loss: 0.3374, Acc: 0.8828
+2025-06-20 18:02:31,704 - INFO - Epoch 24/50, Batch 100/1426, Loss: 0.3752, Acc: 0.9062
+2025-06-20 18:02:33,060 - INFO - Epoch 24/50, Batch 200/1426, Loss: 0.3499, Acc: 0.8750
+2025-06-20 18:02:34,391 - INFO - Epoch 24/50, Batch 300/1426, Loss: 0.2172, Acc: 0.9375
+2025-06-20 18:02:35,742 - INFO - Epoch 24/50, Batch 400/1426, Loss: 0.2799, Acc: 0.9219
+2025-06-20 18:02:37,068 - INFO - Epoch 24/50, Batch 500/1426, Loss: 0.2933, Acc: 0.8984
+2025-06-20 18:02:38,213 - INFO - Epoch 24/50, Batch 600/1426, Loss: 0.3885, Acc: 0.8828
+2025-06-20 18:02:39,580 - INFO - Epoch 24/50, Batch 700/1426, Loss: 0.3057, Acc: 0.8984
+2025-06-20 18:02:40,948 - INFO - Epoch 24/50, Batch 800/1426, Loss: 0.4266, Acc: 0.8750
+2025-06-20 18:02:42,314 - INFO - Epoch 24/50, Batch 900/1426, Loss: 0.3278, Acc: 0.9062
+2025-06-20 18:02:43,675 - INFO - Epoch 24/50, Batch 1000/1426, Loss: 0.2827, Acc: 0.9141
+2025-06-20 18:02:45,047 - INFO - Epoch 24/50, Batch 1100/1426, Loss: 0.2413, Acc: 0.9141
+2025-06-20 18:02:46,376 - INFO - Epoch 24/50, Batch 1200/1426, Loss: 0.2998, Acc: 0.9141
+2025-06-20 18:02:47,781 - INFO - Epoch 24/50, Batch 1300/1426, Loss: 0.3115, Acc: 0.9141
+2025-06-20 18:02:49,142 - INFO - Epoch 24/50, Batch 1400/1426, Loss: 0.3543, Acc: 0.8984
+2025-06-20 18:02:50,800 - INFO - Epoch 24/50 completed in 20.45 seconds
+2025-06-20 18:02:50,800 - INFO -   Train Loss: 0.3192, Val Loss: 0.4365
+2025-06-20 18:02:50,800 - INFO -   Train Acc: 0.9027, Val Acc: 0.8462
+2025-06-20 18:02:50,800 - INFO - No improvement in validation loss. Early stop counter: 3/7
+2025-06-20 18:02:50,820 - INFO - Epoch 25/50, Batch 0/1426, Loss: 0.2889, Acc: 0.9297
+2025-06-20 18:02:52,179 - INFO - Epoch 25/50, Batch 100/1426, Loss: 0.3426, Acc: 0.9141
+2025-06-20 18:02:53,507 - INFO - Epoch 25/50, Batch 200/1426, Loss: 0.2886, Acc: 0.9297
+2025-06-20 18:02:54,865 - INFO - Epoch 25/50, Batch 300/1426, Loss: 0.3518, Acc: 0.8906
+2025-06-20 18:02:56,208 - INFO - Epoch 25/50, Batch 400/1426, Loss: 0.2779, Acc: 0.9219
+2025-06-20 18:02:57,354 - INFO - Epoch 25/50, Batch 500/1426, Loss: 0.3154, Acc: 0.9062
+2025-06-20 18:02:58,615 - INFO - Epoch 25/50, Batch 600/1426, Loss: 0.4172, Acc: 0.8516
+2025-06-20 18:02:59,936 - INFO - Epoch 25/50, Batch 700/1426, Loss: 0.3170, Acc: 0.9062
+2025-06-20 18:03:01,279 - INFO - Epoch 25/50, Batch 800/1426, Loss: 0.3520, Acc: 0.8828
+2025-06-20 18:03:02,601 - INFO - Epoch 25/50, Batch 900/1426, Loss: 0.3323, Acc: 0.9141
+2025-06-20 18:03:03,912 - INFO - Epoch 25/50, Batch 1000/1426, Loss: 0.3140, Acc: 0.9141
+2025-06-20 18:03:05,224 - INFO - Epoch 25/50, Batch 1100/1426, Loss: 0.2875, Acc: 0.9219
+2025-06-20 18:03:06,554 - INFO - Epoch 25/50, Batch 1200/1426, Loss: 0.3346, Acc: 0.8906
+2025-06-20 18:03:07,870 - INFO - Epoch 25/50, Batch 1300/1426, Loss: 0.3101, Acc: 0.8750
+2025-06-20 18:03:09,215 - INFO - Epoch 25/50, Batch 1400/1426, Loss: 0.2851, Acc: 0.9062
+2025-06-20 18:03:10,889 - INFO - Epoch 25/50 completed in 20.09 seconds
+2025-06-20 18:03:10,889 - INFO -   Train Loss: 0.3173, Val Loss: 0.4550
+2025-06-20 18:03:10,889 - INFO -   Train Acc: 0.9034, Val Acc: 0.8362
+2025-06-20 18:03:10,889 - INFO - No improvement in validation loss. Early stop counter: 4/7
+2025-06-20 18:03:10,909 - INFO - Epoch 26/50, Batch 0/1426, Loss: 0.3842, Acc: 0.8906
+2025-06-20 18:03:12,217 - INFO - Epoch 26/50, Batch 100/1426, Loss: 0.3752, Acc: 0.8750
+2025-06-20 18:03:13,527 - INFO - Epoch 26/50, Batch 200/1426, Loss: 0.2715, Acc: 0.9219
+2025-06-20 18:03:14,856 - INFO - Epoch 26/50, Batch 300/1426, Loss: 0.2651, Acc: 0.9219
+2025-06-20 18:03:16,143 - INFO - Epoch 26/50, Batch 400/1426, Loss: 0.3100, Acc: 0.9062
+2025-06-20 18:03:17,258 - INFO - Epoch 26/50, Batch 500/1426, Loss: 0.4323, Acc: 0.8359
+2025-06-20 18:03:18,565 - INFO - Epoch 26/50, Batch 600/1426, Loss: 0.3778, Acc: 0.8672
+2025-06-20 18:03:19,898 - INFO - Epoch 26/50, Batch 700/1426, Loss: 0.2092, Acc: 0.9219
+2025-06-20 18:03:21,217 - INFO - Epoch 26/50, Batch 800/1426, Loss: 0.1728, Acc: 0.9609
+2025-06-20 18:03:22,545 - INFO - Epoch 26/50, Batch 900/1426, Loss: 0.2408, Acc: 0.9297
+2025-06-20 18:03:23,865 - INFO - Epoch 26/50, Batch 1000/1426, Loss: 0.3508, Acc: 0.9141
+2025-06-20 18:03:25,193 - INFO - Epoch 26/50, Batch 1100/1426, Loss: 0.3174, Acc: 0.9062
+2025-06-20 18:03:26,513 - INFO - Epoch 26/50, Batch 1200/1426, Loss: 0.3222, Acc: 0.9062
+2025-06-20 18:03:27,845 - INFO - Epoch 26/50, Batch 1300/1426, Loss: 0.2548, Acc: 0.9062
+2025-06-20 18:03:29,167 - INFO - Epoch 26/50, Batch 1400/1426, Loss: 0.3503, Acc: 0.8750
+2025-06-20 18:03:30,795 - INFO - Epoch 26/50 completed in 19.91 seconds
+2025-06-20 18:03:30,795 - INFO -   Train Loss: 0.3149, Val Loss: 0.4699
+2025-06-20 18:03:30,795 - INFO -   Train Acc: 0.9037, Val Acc: 0.8297
+2025-06-20 18:03:30,795 - INFO - No improvement in validation loss. Early stop counter: 5/7
+2025-06-20 18:03:30,809 - INFO - Epoch 27/50, Batch 0/1426, Loss: 0.2165, Acc: 0.9219
+2025-06-20 18:03:32,148 - INFO - Epoch 27/50, Batch 100/1426, Loss: 0.4417, Acc: 0.8672
+2025-06-20 18:03:33,466 - INFO - Epoch 27/50, Batch 200/1426, Loss: 0.2838, Acc: 0.9062
+2025-06-20 18:03:34,819 - INFO - Epoch 27/50, Batch 300/1426, Loss: 0.2393, Acc: 0.9297
+2025-06-20 18:03:35,957 - INFO - Epoch 27/50, Batch 400/1426, Loss: 0.3469, Acc: 0.9062
+2025-06-20 18:03:37,205 - INFO - Epoch 27/50, Batch 500/1426, Loss: 0.3601, Acc: 0.8906
+2025-06-20 18:03:38,545 - INFO - Epoch 27/50, Batch 600/1426, Loss: 0.2174, Acc: 0.9219
+2025-06-20 18:03:39,862 - INFO - Epoch 27/50, Batch 700/1426, Loss: 0.2768, Acc: 0.9062
+2025-06-20 18:03:41,180 - INFO - Epoch 27/50, Batch 800/1426, Loss: 0.4336, Acc: 0.8750
+2025-06-20 18:03:42,498 - INFO - Epoch 27/50, Batch 900/1426, Loss: 0.2483, Acc: 0.9297
+2025-06-20 18:03:43,825 - INFO - Epoch 27/50, Batch 1000/1426, Loss: 0.3626, Acc: 0.8984
+2025-06-20 18:03:45,142 - INFO - Epoch 27/50, Batch 1100/1426, Loss: 0.3732, Acc: 0.8594
+2025-06-20 18:03:46,463 - INFO - Epoch 27/50, Batch 1200/1426, Loss: 0.2117, Acc: 0.9531
+2025-06-20 18:03:47,795 - INFO - Epoch 27/50, Batch 1300/1426, Loss: 0.4122, Acc: 0.8594
+2025-06-20 18:03:49,110 - INFO - Epoch 27/50, Batch 1400/1426, Loss: 0.2509, Acc: 0.9141
+2025-06-20 18:03:50,729 - INFO - Epoch 27/50 completed in 19.93 seconds
+2025-06-20 18:03:50,729 - INFO -   Train Loss: 0.3140, Val Loss: 0.4276
+2025-06-20 18:03:50,729 - INFO -   Train Acc: 0.9045, Val Acc: 0.8526
+2025-06-20 18:03:50,741 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_180350.pth (Val Loss: 0.4276, Val Acc: 0.8526)
+2025-06-20 18:03:50,758 - INFO - Epoch 28/50, Batch 0/1426, Loss: 0.3911, Acc: 0.8906
+2025-06-20 18:03:52,086 - INFO - Epoch 28/50, Batch 100/1426, Loss: 0.2893, Acc: 0.9062
+2025-06-20 18:03:53,400 - INFO - Epoch 28/50, Batch 200/1426, Loss: 0.3159, Acc: 0.9219
+2025-06-20 18:03:54,675 - INFO - Epoch 28/50, Batch 300/1426, Loss: 0.4036, Acc: 0.8672
+2025-06-20 18:03:55,799 - INFO - Epoch 28/50, Batch 400/1426, Loss: 0.2340, Acc: 0.9453
+2025-06-20 18:03:57,131 - INFO - Epoch 28/50, Batch 500/1426, Loss: 0.2687, Acc: 0.9141
+2025-06-20 18:03:58,457 - INFO - Epoch 28/50, Batch 600/1426, Loss: 0.4282, Acc: 0.8594
+2025-06-20 18:03:59,775 - INFO - Epoch 28/50, Batch 700/1426, Loss: 0.3041, Acc: 0.9062
+2025-06-20 18:04:01,117 - INFO - Epoch 28/50, Batch 800/1426, Loss: 0.3351, Acc: 0.8672
+2025-06-20 18:04:02,441 - INFO - Epoch 28/50, Batch 900/1426, Loss: 0.3578, Acc: 0.9062
+2025-06-20 18:04:03,792 - INFO - Epoch 28/50, Batch 1000/1426, Loss: 0.3934, Acc: 0.8828
+2025-06-20 18:04:05,133 - INFO - Epoch 28/50, Batch 1100/1426, Loss: 0.3330, Acc: 0.8984
+2025-06-20 18:04:06,458 - INFO - Epoch 28/50, Batch 1200/1426, Loss: 0.3418, Acc: 0.8828
+2025-06-20 18:04:07,788 - INFO - Epoch 28/50, Batch 1300/1426, Loss: 0.2961, Acc: 0.9141
+2025-06-20 18:04:09,117 - INFO - Epoch 28/50, Batch 1400/1426, Loss: 0.3325, Acc: 0.8828
+2025-06-20 18:04:10,751 - INFO - Epoch 28/50 completed in 20.01 seconds
+2025-06-20 18:04:10,751 - INFO -   Train Loss: 0.3120, Val Loss: 0.4139
+2025-06-20 18:04:10,751 - INFO -   Train Acc: 0.9054, Val Acc: 0.8579
+2025-06-20 18:04:10,760 - INFO - Saved best harmonic model: models/tcn_hl_best_20250620_180410.pth (Val Loss: 0.4139, Val Acc: 0.8579)
+2025-06-20 18:04:10,779 - INFO - Epoch 29/50, Batch 0/1426, Loss: 0.3419, Acc: 0.9062
+2025-06-20 18:04:12,123 - INFO - Epoch 29/50, Batch 100/1426, Loss: 0.2870, Acc: 0.9062
+2025-06-20 18:04:13,439 - INFO - Epoch 29/50, Batch 200/1426, Loss: 0.2843, Acc: 0.9141
+2025-06-20 18:04:14,550 - INFO - Epoch 29/50, Batch 300/1426, Loss: 0.3368, Acc: 0.8906
+2025-06-20 18:04:15,856 - INFO - Epoch 29/50, Batch 400/1426, Loss: 0.3299, Acc: 0.9141
+2025-06-20 18:04:17,172 - INFO - Epoch 29/50, Batch 500/1426, Loss: 0.3293, Acc: 0.9062
+2025-06-20 18:04:18,486 - INFO - Epoch 29/50, Batch 600/1426, Loss: 0.3268, Acc: 0.8828
+2025-06-20 18:04:19,812 - INFO - Epoch 29/50, Batch 700/1426, Loss: 0.2230, Acc: 0.9531
+2025-06-20 18:04:21,156 - INFO - Epoch 29/50, Batch 800/1426, Loss: 0.3081, Acc: 0.8984
+2025-06-20 18:04:22,503 - INFO - Epoch 29/50, Batch 900/1426, Loss: 0.2167, Acc: 0.9453
+2025-06-20 18:04:23,832 - INFO - Epoch 29/50, Batch 1000/1426, Loss: 0.3416, Acc: 0.8984
+2025-06-20 18:04:25,348 - INFO - Epoch 29/50, Batch 1100/1426, Loss: 0.3165, Acc: 0.8906
+2025-06-20 18:04:26,710 - INFO - Epoch 29/50, Batch 1200/1426, Loss: 0.3634, Acc: 0.8906
+2025-06-20 18:04:28,027 - INFO - Epoch 29/50, Batch 1300/1426, Loss: 0.2683, Acc: 0.9219
+2025-06-20 18:04:29,358 - INFO - Epoch 29/50, Batch 1400/1426, Loss: 0.3367, Acc: 0.8672
+2025-06-20 18:04:30,983 - INFO - Epoch 29/50 completed in 20.22 seconds
+2025-06-20 18:04:30,983 - INFO -   Train Loss: 0.3097, Val Loss: 0.4422
+2025-06-20 18:04:30,983 - INFO -   Train Acc: 0.9055, Val Acc: 0.8379
+2025-06-20 18:04:30,983 - INFO - No improvement in validation loss. Early stop counter: 1/7
+2025-06-20 18:04:31,004 - INFO - Epoch 30/50, Batch 0/1426, Loss: 0.3474, Acc: 0.8828
+2025-06-20 18:04:32,316 - INFO - Epoch 30/50, Batch 100/1426, Loss: 0.2699, Acc: 0.9219
+2025-06-20 18:04:33,506 - INFO - Epoch 30/50, Batch 200/1426, Loss: 0.1710, Acc: 0.9531
+2025-06-20 18:04:34,698 - INFO - Epoch 30/50, Batch 300/1426, Loss: 0.2617, Acc: 0.9375
+2025-06-20 18:04:36,037 - INFO - Epoch 30/50, Batch 400/1426, Loss: 0.2707, Acc: 0.9609
+2025-06-20 18:04:37,385 - INFO - Epoch 30/50, Batch 500/1426, Loss: 0.3271, Acc: 0.8828
+2025-06-20 18:04:38,698 - INFO - Epoch 30/50, Batch 600/1426, Loss: 0.4480, Acc: 0.8516
+2025-06-20 18:04:40,055 - INFO - Epoch 30/50, Batch 700/1426, Loss: 0.4374, Acc: 0.8828
+2025-06-20 18:04:41,401 - INFO - Epoch 30/50, Batch 800/1426, Loss: 0.3909, Acc: 0.8750
+2025-06-20 18:04:42,721 - INFO - Epoch 30/50, Batch 900/1426, Loss: 0.3309, Acc: 0.9297
+2025-06-20 18:04:44,089 - INFO - Epoch 30/50, Batch 1000/1426, Loss: 0.2671, Acc: 0.8984
+2025-06-20 18:04:45,424 - INFO - Epoch 30/50, Batch 1100/1426, Loss: 0.2101, Acc: 0.9375
+2025-06-20 18:04:46,747 - INFO - Epoch 30/50, Batch 1200/1426, Loss: 0.2767, Acc: 0.9297
+2025-06-20 18:04:48,059 - INFO - Epoch 30/50, Batch 1300/1426, Loss: 0.3867, Acc: 0.8906
+2025-06-20 18:04:49,410 - INFO - Epoch 30/50, Batch 1400/1426, Loss: 0.3327, Acc: 0.8750
+2025-06-20 18:04:51,100 - INFO - Epoch 30/50 completed in 20.12 seconds
+2025-06-20 18:04:51,100 - INFO -   Train Loss: 0.3080, Val Loss: 0.4678
+2025-06-20 18:04:51,100 - INFO -   Train Acc: 0.9069, Val Acc: 0.8298
+2025-06-20 18:04:51,100 - INFO - No improvement in validation loss. Early stop counter: 2/7
+2025-06-20 18:04:51,117 - INFO - Epoch 31/50, Batch 0/1426, Loss: 0.3323, Acc: 0.8906
+2025-06-20 18:04:52,461 - INFO - Epoch 31/50, Batch 100/1426, Loss: 0.3262, Acc: 0.9219
+2025-06-20 18:04:53,605 - INFO - Epoch 31/50, Batch 200/1426, Loss: 0.3500, Acc: 0.8906
+2025-06-20 18:04:54,967 - INFO - Epoch 31/50, Batch 300/1426, Loss: 0.2874, Acc: 0.8984
+2025-06-20 18:04:56,301 - INFO - Epoch 31/50, Batch 400/1426, Loss: 0.2847, Acc: 0.9141
+2025-06-20 18:04:57,633 - INFO - Epoch 31/50, Batch 500/1426, Loss: 0.3028, Acc: 0.8906
+2025-06-20 18:04:58,987 - INFO - Epoch 31/50, Batch 600/1426, Loss: 0.2046, Acc: 0.9453
+2025-06-20 18:05:00,324 - INFO - Epoch 31/50, Batch 700/1426, Loss: 0.2879, Acc: 0.9062
+2025-06-20 18:05:01,686 - INFO - Epoch 31/50, Batch 800/1426, Loss: 0.2361, Acc: 0.9375
+2025-06-20 18:05:03,077 - INFO - Epoch 31/50, Batch 900/1426, Loss: 0.2952, Acc: 0.9141
+2025-06-20 18:05:04,416 - INFO - Epoch 31/50, Batch 1000/1426, Loss: 0.3059, Acc: 0.8984
+2025-06-20 18:05:05,773 - INFO - Epoch 31/50, Batch 1100/1426, Loss: 0.4150, Acc: 0.8906
+2025-06-20 18:05:07,159 - INFO - Epoch 31/50, Batch 1200/1426, Loss: 0.3390, Acc: 0.9062
+2025-06-20 18:05:08,552 - INFO - Epoch 31/50, Batch 1300/1426, Loss: 0.2994, Acc: 0.9062
+2025-06-20 18:05:09,913 - INFO - Epoch 31/50, Batch 1400/1426, Loss: 0.3528, Acc: 0.8984
+2025-06-20 18:05:11,566 - INFO - Epoch 31/50 completed in 20.47 seconds
+2025-06-20 18:05:11,566 - INFO -   Train Loss: 0.3066, Val Loss: 0.4209
+2025-06-20 18:05:11,566 - INFO -   Train Acc: 0.9074, Val Acc: 0.8589
+2025-06-20 18:05:11,568 - INFO - No improvement in validation loss. Early stop counter: 3/7
+2025-06-20 18:05:11,585 - INFO - Epoch 32/50, Batch 0/1426, Loss: 0.3794, Acc: 0.9062
+2025-06-20 18:05:12,796 - INFO - Epoch 32/50, Batch 100/1426, Loss: 0.4118, Acc: 0.8594
+2025-06-20 18:05:14,058 - INFO - Epoch 32/50, Batch 200/1426, Loss: 0.3889, Acc: 0.8750
+2025-06-20 18:05:15,380 - INFO - Epoch 32/50, Batch 300/1426, Loss: 0.2876, Acc: 0.9062
+2025-06-20 18:05:16,789 - INFO - Epoch 32/50, Batch 400/1426, Loss: 0.3194, Acc: 0.8828
+2025-06-20 18:05:18,266 - INFO - Epoch 32/50, Batch 500/1426, Loss: 0.3103, Acc: 0.8906
+2025-06-20 18:05:19,654 - INFO - Epoch 32/50, Batch 600/1426, Loss: 0.2983, Acc: 0.9141
+2025-06-20 18:05:21,030 - INFO - Epoch 32/50, Batch 700/1426, Loss: 0.2909, Acc: 0.8828
+2025-06-20 18:05:22,412 - INFO - Epoch 32/50, Batch 800/1426, Loss: 0.2364, Acc: 0.9375
+2025-06-20 18:05:23,729 - INFO - Epoch 32/50, Batch 900/1426, Loss: 0.2215, Acc: 0.9297
+2025-06-20 18:05:25,043 - INFO - Epoch 32/50, Batch 1000/1426, Loss: 0.2709, Acc: 0.9219
+2025-06-20 18:05:26,376 - INFO - Epoch 32/50, Batch 1100/1426, Loss: 0.3360, Acc: 0.8984
+2025-06-20 18:05:27,684 - INFO - Epoch 32/50, Batch 1200/1426, Loss: 0.2657, Acc: 0.9219
+2025-06-20 18:05:28,993 - INFO - Epoch 32/50, Batch 1300/1426, Loss: 0.2089, Acc: 0.9375
+2025-06-20 18:05:30,322 - INFO - Epoch 32/50, Batch 1400/1426, Loss: 0.3685, Acc: 0.8984
+2025-06-20 18:05:31,872 - INFO - Epoch 32/50 completed in 20.30 seconds
+2025-06-20 18:05:31,872 - INFO -   Train Loss: 0.3042, Val Loss: 0.4253
+2025-06-20 18:05:31,872 - INFO -   Train Acc: 0.9084, Val Acc: 0.8523
+2025-06-20 18:05:31,872 - INFO - No improvement in validation loss. Early stop counter: 4/7
+2025-06-20 18:05:31,890 - INFO - Epoch 33/50, Batch 0/1426, Loss: 0.2924, Acc: 0.8984
+2025-06-20 18:05:32,978 - INFO - Epoch 33/50, Batch 100/1426, Loss: 0.3386, Acc: 0.8984
+2025-06-20 18:05:34,077 - INFO - Epoch 33/50, Batch 200/1426, Loss: 0.3353, Acc: 0.8828
+2025-06-20 18:05:35,142 - INFO - Epoch 33/50, Batch 300/1426, Loss: 0.2589, Acc: 0.9141
+2025-06-20 18:05:36,088 - INFO - Epoch 33/50, Batch 400/1426, Loss: 0.2836, Acc: 0.9375
+2025-06-20 18:05:36,940 - INFO - Epoch 33/50, Batch 500/1426, Loss: 0.3507, Acc: 0.8672
+2025-06-20 18:05:37,797 - INFO - Epoch 33/50, Batch 600/1426, Loss: 0.4054, Acc: 0.8594
+2025-06-20 18:05:38,634 - INFO - Epoch 33/50, Batch 700/1426, Loss: 0.3323, Acc: 0.8906
+2025-06-20 18:05:39,425 - INFO - Epoch 33/50, Batch 800/1426, Loss: 0.2992, Acc: 0.8906
+2025-06-20 18:05:40,251 - INFO - Epoch 33/50, Batch 900/1426, Loss: 0.3803, Acc: 0.8984
+2025-06-20 18:05:41,071 - INFO - Epoch 33/50, Batch 1000/1426, Loss: 0.2490, Acc: 0.9375
+2025-06-20 18:05:41,899 - INFO - Epoch 33/50, Batch 1100/1426, Loss: 0.3714, Acc: 0.8594
+2025-06-20 18:05:42,732 - INFO - Epoch 33/50, Batch 1200/1426, Loss: 0.2190, Acc: 0.9375
+2025-06-20 18:05:43,543 - INFO - Epoch 33/50, Batch 1300/1426, Loss: 0.2864, Acc: 0.9297
+2025-06-20 18:05:44,374 - INFO - Epoch 33/50, Batch 1400/1426, Loss: 0.1895, Acc: 0.9531
+2025-06-20 18:05:45,281 - INFO - Epoch 33/50 completed in 13.41 seconds
+2025-06-20 18:05:45,281 - INFO -   Train Loss: 0.3027, Val Loss: 0.4473
+2025-06-20 18:05:45,281 - INFO -   Train Acc: 0.9087, Val Acc: 0.8398
+2025-06-20 18:05:45,281 - INFO - No improvement in validation loss. Early stop counter: 5/7
+2025-06-20 18:05:45,294 - INFO - Epoch 34/50, Batch 0/1426, Loss: 0.4777, Acc: 0.8828
+2025-06-20 18:05:46,087 - INFO - Epoch 34/50, Batch 100/1426, Loss: 0.3011, Acc: 0.9219
+2025-06-20 18:05:46,868 - INFO - Epoch 34/50, Batch 200/1426, Loss: 0.2328, Acc: 0.9219
+2025-06-20 18:05:47,638 - INFO - Epoch 34/50, Batch 300/1426, Loss: 0.2211, Acc: 0.9375
+2025-06-20 18:05:48,421 - INFO - Epoch 34/50, Batch 400/1426, Loss: 0.3769, Acc: 0.8828
+2025-06-20 18:05:49,201 - INFO - Epoch 34/50, Batch 500/1426, Loss: 0.3323, Acc: 0.9219
+2025-06-20 18:05:50,007 - INFO - Epoch 34/50, Batch 600/1426, Loss: 0.3149, Acc: 0.8984
+2025-06-20 18:05:50,801 - INFO - Epoch 34/50, Batch 700/1426, Loss: 0.3244, Acc: 0.8750
+2025-06-20 18:05:51,592 - INFO - Epoch 34/50, Batch 800/1426, Loss: 0.2928, Acc: 0.9219
+2025-06-20 18:05:52,375 - INFO - Epoch 34/50, Batch 900/1426, Loss: 0.3698, Acc: 0.8828
+2025-06-20 18:05:53,150 - INFO - Epoch 34/50, Batch 1000/1426, Loss: 0.3996, Acc: 0.8828
+2025-06-20 18:05:53,958 - INFO - Epoch 34/50, Batch 1100/1426, Loss: 0.2390, Acc: 0.9219
+2025-06-20 18:05:54,755 - INFO - Epoch 34/50, Batch 1200/1426, Loss: 0.3075, Acc: 0.9141
+2025-06-20 18:05:55,536 - INFO - Epoch 34/50, Batch 1300/1426, Loss: 0.3094, Acc: 0.8906
+2025-06-20 18:05:56,354 - INFO - Epoch 34/50, Batch 1400/1426, Loss: 0.4055, Acc: 0.8594
+2025-06-20 18:05:57,218 - INFO - Epoch 34/50 completed in 11.94 seconds
+2025-06-20 18:05:57,218 - INFO -   Train Loss: 0.3016, Val Loss: 0.4779
+2025-06-20 18:05:57,218 - INFO -   Train Acc: 0.9091, Val Acc: 0.8284
+2025-06-20 18:05:57,218 - INFO - No improvement in validation loss. Early stop counter: 6/7
+2025-06-20 18:05:57,231 - INFO - Epoch 35/50, Batch 0/1426, Loss: 0.3723, Acc: 0.8828
+2025-06-20 18:05:58,032 - INFO - Epoch 35/50, Batch 100/1426, Loss: 0.2566, Acc: 0.9141
+2025-06-20 18:05:58,846 - INFO - Epoch 35/50, Batch 200/1426, Loss: 0.2582, Acc: 0.9141
+2025-06-20 18:05:59,618 - INFO - Epoch 35/50, Batch 300/1426, Loss: 0.3469, Acc: 0.9141
+2025-06-20 18:06:00,412 - INFO - Epoch 35/50, Batch 400/1426, Loss: 0.2700, Acc: 0.9141
+2025-06-20 18:06:01,196 - INFO - Epoch 35/50, Batch 500/1426, Loss: 0.4119, Acc: 0.8594
+2025-06-20 18:06:01,976 - INFO - Epoch 35/50, Batch 600/1426, Loss: 0.2645, Acc: 0.9297
+2025-06-20 18:06:02,760 - INFO - Epoch 35/50, Batch 700/1426, Loss: 0.3234, Acc: 0.8906
+2025-06-20 18:06:03,584 - INFO - Epoch 35/50, Batch 800/1426, Loss: 0.1683, Acc: 0.9531
+2025-06-20 18:06:04,365 - INFO - Epoch 35/50, Batch 900/1426, Loss: 0.3028, Acc: 0.9062
+2025-06-20 18:06:05,146 - INFO - Epoch 35/50, Batch 1000/1426, Loss: 0.3949, Acc: 0.8750
+2025-06-20 18:06:05,915 - INFO - Epoch 35/50, Batch 1100/1426, Loss: 0.2860, Acc: 0.8906
+2025-06-20 18:06:06,698 - INFO - Epoch 35/50, Batch 1200/1426, Loss: 0.1957, Acc: 0.9531
+2025-06-20 18:06:07,482 - INFO - Epoch 35/50, Batch 1300/1426, Loss: 0.3166, Acc: 0.8984
+2025-06-20 18:06:08,299 - INFO - Epoch 35/50, Batch 1400/1426, Loss: 0.2961, Acc: 0.8984
+2025-06-20 18:06:09,155 - INFO - Epoch 35/50 completed in 11.94 seconds
+2025-06-20 18:06:09,155 - INFO -   Train Loss: 0.3000, Val Loss: 0.4336
+2025-06-20 18:06:09,155 - INFO -   Train Acc: 0.9096, Val Acc: 0.8519
+2025-06-20 18:06:09,155 - INFO - No improvement in validation loss. Early stop counter: 7/7
+2025-06-20 18:06:09,155 - INFO - Early stopping triggered at epoch 35. Best was at epoch 28.
+2025-06-20 18:06:09,155 - INFO - Training stopped early! Actual epochs: 35, Best epoch: 28.
+2025-06-20 18:06:09,155 - INFO - Total training time: 12.67 minutes
+2025-06-20 18:06:09,155 - INFO - Best validation accuracy: 0.8579 at epoch 28
+2025-06-20 18:06:09,155 - INFO - Evaluating harmonic model on test set...
+2025-06-20 18:06:09,155 - INFO - Loading harmonic model for testing: models/tcn_hl_best_20250620_180410.pth
+2025-06-20 18:06:10,611 - INFO - Saved ROC data to models/roc_tcn_hl_data.npz
+2025-06-20 18:06:10,611 - INFO - Testing complete! Time: 1.44 seconds
+2025-06-20 18:06:10,611 - INFO - Test results: Loss: 0.4547, Accuracy: 0.8506
+2025-06-20 18:06:10,611 - INFO - F1 Macro: 0.8511, F1 Micro: 0.8506
+2025-06-20 18:06:11,663 - INFO - Saved harmonic training history plot: models/tcn_hl_training_history.png
+2025-06-20 18:06:11,674 - INFO - Saved final harmonic model: models/tcn_hl_final_20250620_180611.pth
+2025-06-20 18:06:11,675 - INFO - 
+===== TCN Power Prediction with Harmonic Loss =====
+Training date: 2025-06-20 18:06:11
+Hardware Info: GPU: NVIDIA GeForce RTX 4060 Laptop GPU, CUDA: v11.8, Memory: 8.00 GB
+
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  TCN num channels: [128, 256, 256]
+  TCN kernel size: 5
+  Dropout: 0.3
+  Embedding size: 64
+  Harmonic exponent (n): 2
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Model params: 1,351,360
+  Loss module params: 320
+  Total params: 1,351,680
+
+Training Results:
+  Best epoch: 28
+  Actual epochs completed: 35
+  Early stopping triggered: Yes (at epoch 35)
+  Final train loss: 0.3000
+  Final validation loss: 0.4336
+  Final train accuracy: 0.9096
+  Final validation accuracy: 0.8519
+  Best validation accuracy: 0.8579 (epoch 28)
+
+Test Results:
+  Test loss: 0.4547
+  Test accuracy: 0.8506
+  F1 Macro: 0.8511
+  F1 Micro: 0.8506
+
+ROC Data:
+  Saved at: models/roc_tcn_hl_data.npz
+
+Performance:
+  Total training time: 760.24 seconds (12.67 min)
+  Avg. epoch time: 21.72 seconds
+  Peak GPU memory usage: 0.10 GB
+
+2025-06-20 18:06:11,675 - INFO - Saved harmonic training report: models/tcn_hl_training_report.txt
+2025-06-20 18:06:11,677 - INFO - Saved harmonic training history: models/tcn_hl_training_history.npy

@@ -1,0 +1,43 @@
+
+===== TCN-KAN Power Prediction Report =====
+Training date: 2025-06-20 21:20:22
+Hardware Info: GPU: NVIDIA GeForce RTX 4060 Laptop GPU, CUDA: v11.8, Memory: 8.00 GB
+
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  TCN channels: [64, 128, 256]
+  Kernel size: 5
+  Dropout: 0.3
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Model params: 1,080,640
+  KAN hidden size: 128
+
+Training Results:
+  Best epoch: 29
+  Actual epochs completed: 36
+  Early stopping triggered: Yes (at epoch 36)
+  Final train loss: 0.2980
+  Final validation loss: 0.4123
+  Final train accuracy: 0.8940
+  Final validation accuracy: 0.8328
+  Best validation accuracy: 0.8398 (epoch 29)
+
+Test Results:
+  Test loss: 0.3991
+  Test accuracy: 0.8496
+  F1 Macro: 0.8458
+  F1 Micro: 0.8496
+  AUC Score: 0.9759
+
+ROC Data:
+  Saved at: results/tcn_kan_cl_roc_data_20250620_212020.npz
+
+Performance:
+  Total training time: 627.99 seconds (10.47 min)
+  Avg. epoch time: 17.44 seconds
+  Peak GPU memory usage: 0.16 GB

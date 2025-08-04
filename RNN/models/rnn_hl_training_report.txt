@@ -1,0 +1,42 @@
+
+===== RNN Power Prediction Report =====
+Training date: 2025-07-25 17:09:49
+Hardware info: NVIDIA GeForce RTX 4060 Laptop GPU
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  Hidden size: 128
+  Number of layers: 2
+  Batch size: 128
+  Max epochs: 50
+  Actual epochs: 24
+  Early stop patience: 7
+  Learning rate: 0.0002
+  Model params: 51,077
+Training results:
+  Stop reason: Early stopping
+  Best model epoch: 17
+  Final train loss: 0.3523
+  Final validation loss: 0.4530
+  Final train accuracy: 0.8831
+  Final validation accuracy: 0.8310
+  Best validation accuracy: 0.8376
+Test results:
+  Test loss: 0.4510
+  Test accuracy: 0.8389
+  F1 Macro: 0.8377
+  F1 Micro: 0.8389
+Performance:
+  Avg. epoch time: 7.28 seconds
+  Total training time: 2.91 minutes
+  Early stopping occurred at epoch: 24
+  Stopped after 24 epochs of 50 planned
+Additional outputs:
+  ROC data saved at: models/rnn_hl_roc_data.npz
+  Best model saved at: models/rnn_hl_best.pth
+  Training history plot: models/rnn_hl_training_history.png
+  Training report: models/rnn_hl_training_report.txt
+  Training history data: models/rnn_hl_training_history.npy
+  Harmonic loss saved at: models/rnn_hl_loss_best.pth
+================================================

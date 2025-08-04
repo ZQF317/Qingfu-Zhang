@@ -1,0 +1,34 @@
+
+===== CNN Power Prediction Report =====
+Training date: 2025-06-20 16:58:51
+Device: NVIDIA GeForce RTX 4060 Laptop GPU
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Model params: 69,413
+Training results:
+  Completed epochs: 32
+  TRAINING STOPPED EARLY at epoch 32
+  Best model achieved at epoch 25
+  Epochs without improvement: 7
+  Final train loss: 0.3043
+  Final validation loss: 0.4383
+  Final train accuracy: 0.8947
+  Final validation accuracy: 0.8262
+  Best validation accuracy: 0.8363 (achieved at epoch 25)
+Test results:
+  Test loss: 0.4416
+  Test accuracy: 0.8364
+  F1 Macro: 0.8363
+  F1 Micro: 0.8364
+Performance:
+  Avg. epoch time: 8.40 seconds
+  Total training time: 4.48 minutes
+Best model saved at: models/power_cnn_cl_best.pth
+ROC data saved at: models/roc_data.npz
+=========================================

@@ -1,0 +1,4 @@
+Avg Latency (ms),Batch Size,CPU (%),Device,Error,Peak RAM (MB),Power (mW),Status
+2.54 ± 0.45,1,5.1,SmartMeter,,467.5,234.3,Success
+6.43 ± 0.65,16,4.2,Gateway,,473.6,237.2,Success
+25.43 ± 0.73,256,3.2,Cloud,,545.9,273.3,Success

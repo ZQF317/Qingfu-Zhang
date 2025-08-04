@@ -1,0 +1,34 @@
+
+===== LSTM Classification (cl) Report =====
+Training date: 2025-06-20 17:19:19
+Hardware: CUDA Device: NVIDIA GeForce RTX 4060 Laptop GPU | CUDA Version: 11.8 | GPU Memory: 8.00 GB
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  Hidden size: 128
+  Layers: 2
+  Bidirectional: False
+  Dropout: 0.3
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Model params: 202,373
+Training Results:
+  Stop reason: Early stopping
+  Best epoch: 21
+  Actual epochs: 28
+  Best validation accuracy: 0.8490
+Test Results:
+  Test loss: 0.4465
+  Test accuracy: 0.8348
+  F1 Macro: 0.8375
+  F1 Micro: 0.8348
+Performance:
+  Avg. epoch time: 9.25 seconds
+  Total training time: 4.31 minutes
+Outputs:
+  ROC data saved at: models/lstm_cl_roc_data.npz
+  Best model saved at: models/lstm_cl_best.pth
+=============================================

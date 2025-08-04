@@ -1,0 +1,43 @@
+
+===== LSTM Power Prediction with Harmonic Loss =====
+Training date: 2025-06-20 17:27:56
+Hardware Info: GPU: NVIDIA GeForce RTX 4060 Laptop GPU, CUDA: v11.8, Memory: 8.00 GB
+
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  LSTM hidden size: 128
+  LSTM layers: 2
+  Bidirectional: False
+  Dropout: 0.3
+  Embedding size: 64
+  Harmonic exponent (n): 2
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Model params: 251,200
+  Loss module params: 320
+  Total params: 251,520
+
+Training Results:
+  Best epoch: 12
+  Actual epochs completed: 19
+  Early stopping triggered: Yes (at epoch 19)
+  Final train loss: 0.3402
+  Final validation loss: 0.4236
+  Final train accuracy: 0.8919
+  Final validation accuracy: 0.8510
+  Best validation accuracy: 0.8549 (epoch 12)
+
+Test Results:
+  Test loss: 0.4060
+  Test accuracy: 0.8601
+  F1 Macro: 0.8559
+  F1 Micro: 0.8601
+
+Performance:
+  Total training time: 167.49 seconds (2.79 min)
+  Avg. epoch time: 8.82 seconds
+  Peak GPU memory usage: 0.09 GB

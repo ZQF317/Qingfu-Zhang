@@ -1,0 +1,38 @@
+
+===== CNN Power Prediction with Harmonic Loss =====
+Training date: 2025-07-25 08:55:11
+Device: NVIDIA GeForce RTX 4060 Laptop GPU
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  Feature dimension: 128
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Harmonic exponent (n): 2
+  Model params: 68,768
+  Loss module params: 640
+Training results:
+  Completed epochs: 33
+  TRAINING STOPPED EARLY at epoch 33
+  Best model achieved at epoch 26
+  Epochs without improvement: 7
+  Final train loss: 0.7243
+  Final validation loss: 0.5693
+  Final train accuracy: 0.8905
+  Final validation accuracy: 0.8296
+  Best validation accuracy: 0.8444 (achieved at epoch 26)
+Test results:
+  Test loss: 0.5695
+  Test accuracy: 0.8453
+  F1 Macro: 0.8461
+  F1 Micro: 0.8453
+Performance:
+  Avg. epoch time: 9.48 seconds
+  Total training time: 5.21 minutes
+Additional outputs:
+  ROC data saved at: models/roc_data.npz
+  Best model saved at: models/power_cnn_hl_best.pth
+===================================================

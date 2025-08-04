@@ -1,0 +1,47 @@
+
+===== DeepKAN Power Prediction Report =====
+Training date: 2025-07-02 18:10:35
+Hardware: CUDA Device: NVIDIA GeForce RTX 4060 Laptop GPU | CUDA Version: 11.8 | GPU Memory: 8.00 GB
+
+Configuration:
+  Sequence length: 30
+  Features: 6
+  Classes: 5
+  Embedding size: 64
+  Hidden size: 128
+  Number of layers: 2
+  Bidirectional: False
+  Dropout: 0.3
+  Batch size: 128
+  Max epochs: 50
+  Patience: 7
+  Learning rate: 0.0002
+  Model params: 345,088
+  Loss function params: 320
+  Total params: 345,408
+KANLayer1 params: {'num': 7, 'k': 3, 'noise_scale': 0.1, 'grid_range': [-3, 3], 'sp_trainable': True, 'sb_trainable': True, 'device': device(type='cuda')}
+KANLayer2 params: {'num': 5, 'k': 4, 'noise_scale': 0.05, 'grid_range': [-1.5, 1.5], 'sp_trainable': True, 'sb_trainable': True, 'device': device(type='cuda')}
+
+Training Results:
+  Best epoch: 25
+  Actual epochs completed: 32
+  Early stopping triggered: Yes (at epoch 32)
+  Final train loss: 0.3110
+  Final validation loss: 0.4257
+  Final train accuracy: 0.8980
+  Final validation accuracy: 0.8483
+  Best validation accuracy: 0.8563 (epoch 25)
+
+Test Results:
+  Test loss: 0.3999
+  Test accuracy: 0.8621
+  F1 Macro: 0.8591
+  F1 Micro: 0.8621
+
+ROC Data:
+  Saved at: models/roc_lstm_kan_hl_data.npz
+
+Performance:
+  Total training time: 546.29 seconds (9.10 min)
+  Avg. epoch time: 17.07 seconds
+  Peak memory usage: 0.09 GB
